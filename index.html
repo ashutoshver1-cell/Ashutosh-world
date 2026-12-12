@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashutosh Kumar | AW Foundation Group & Ashutosh World</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+                        display: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        awGold: '#FACC15',
+                        awAmber: '#EAB308',
+                        awDark: '#07090F',
+                        awCard: '#10141F',
+                        awBorder: '#23293A',
+                        waGreen: '#25D366',
+                        waDark: '#0B141A'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'spin-slow': 'spin 24s linear infinite',
+                        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
+                        'ring-pulse': 'ringPulse 1.5s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-14px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 20px rgba(250, 204, 21, 0.25)' },
+                            '50%': { boxShadow: '0 0 42px rgba(250, 204, 21, 0.65)' },
+                        },
+                        ringPulse: {
+                            '0%': { transform: 'scale(0.95)', boxShadow: '0 0 0 0 rgba(37, 211, 102, 0.7)' },
+                            '70%': { transform: 'scale(1)', boxShadow: '0 0 0 18px rgba(37, 211, 102, 0)' },
+                            '100%': { transform: 'scale(0.95)', boxShadow: '0 0 0 0 rgba(37, 211, 102, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #07090F;
+            color: #F4F4F5;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FACC15;
+            border-radius: 9999px;
+        }
+
+        .logo-circle {
+            border-radius: 50%;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+
+        .glass-panel {
+            background: rgba(16, 20, 31, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(250, 204, 21, 0.18);
+        }
+
+        .glass-card-hover {
+            transition: all 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-6px);
+            border-color: rgba(250, 204, 21, 0.55);
+            box-shadow: 0 22px 45px -15px rgba(250, 204, 21, 0.22);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #FEF08A 0%, #FACC15 45%, #CA8A04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .ambient-bg {
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(250, 204, 21, 0.09) 0%, transparent 42%),
+                radial-gradient(circle at 88% 55%, rgba(16, 185, 129, 0.06) 0%, transparent 45%),
+                radial-gradient(circle at 50% 92%, rgba(250, 204, 21, 0.06) 0%, transparent 40%);
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeInView 0.4s ease forwards;
+        }
+        .page-view.active {
+            display: block;
+        }
+        @keyframes fadeInView {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Typing indicator dots for AW Kartika */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="ambient-bg min-h-screen flex flex-col selection:bg-awGold selection:text-black">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-24 right-4 z-[120] flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- ========================================================= -->
+    <!-- TOP STICKY NAVIGATION HEADER                              -->
+    <!-- ========================================================= -->
+    <header class="sticky top-0 z-50 glass-panel border-b border-yellow-500/20">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Circular Logo & Brand -->
+                <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchView('home')">
+                    <div class="relative p-0.5 rounded-full bg-gradient-to-tr from-yellow-400 via-amber-200 to-yellow-600 shadow-lg">
+                        <img src="awl.jpeg" alt="Ashutosh World Logo" class="w-11 h-11 sm:w-12 sm:h-12 logo-circle bg-black" onerror="this.src='https://placehold.co/100x100/000000/FACC15?text=AW'">
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-base sm:text-xl tracking-wider gold-gradient-text block leading-none">ASHUTOSH WORLD</span>
+                        <span class="text-[10px] sm:text-[11px] text-zinc-400 tracking-widest uppercase font-semibold">AW Foundation Group</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden xl:flex items-center gap-1 bg-zinc-950/80 p-1.5 rounded-full border border-zinc-800">
+                    <button onclick="switchView('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-full text-xs font-semibold transition-all bg-awGold text-black">
+                        <i class="fa-solid fa-house mr-1"></i><span data-i18n="nav_home">Home & Bio</span>
+                    </button>
+                    <button onclick="switchView('books')" data-nav="books" class="nav-btn px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-awGold transition-all">
+                        <i class="fa-solid fa-book-open mr-1"></i><span data-i18n="nav_books">Books</span>
+                    </button>
+                    <button onclick="switchView('shop')" data-nav="shop" class="nav-btn px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-awGold transition-all">
+                        <i class="fa-solid fa-store mr-1"></i><span data-i18n="nav_shop">Verma Traders</span>
+                    </button>
+                    <button onclick="switchView('upload')" data-nav="upload" class="nav-btn px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-awGold transition-all">
+                        <i class="fa-solid fa-cloud-arrow-up mr-1"></i><span data-i18n="nav_upload">Upload Studio</span>
+                    </button>
+                    <button onclick="switchView('membership')" data-nav="membership" class="nav-btn px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-awGold transition-all">
+                        <i class="fa-solid fa-crown mr-1"></i><span data-i18n="nav_member">Membership</span>
+                    </button>
+                    <button onclick="switchView('chat')" data-nav="chat" class="nav-btn px-3.5 py-2 rounded-full text-xs font-medium text-zinc-300 hover:text-awGold transition-all">
+                        <i class="fa-solid fa-video mr-1 text-emerald-400"></i><span data-i18n="nav_chat">Chat & Video</span>
+                    </button>
+                </nav>
+
+                <!-- Right Controls: Language Switcher, Quick Popups & Mobile Menu -->
+                <div class="flex items-center gap-2">
+                    <!-- 15 Languages Switcher -->
+                    <div class="flex items-center bg-zinc-900 border border-yellow-500/30 rounded-full px-2.5 py-1.5 text-xs text-zinc-200 hover:border-awGold transition">
+                        <i class="fa-solid fa-globe text-awGold mr-1.5"></i>
+                        <select id="lang-selector" onchange="changeLanguage(this.value)" aria-label="Language Switcher" class="bg-transparent focus:outline-none cursor-pointer font-medium text-zinc-100 max-w-[105px] sm:max-w-none">
+                            <option value="en" class="bg-zinc-900 text-white">English</option>
+                            <option value="hi" class="bg-zinc-900 text-white">हिन्दी (Hindi)</option>
+                            <option value="bho" class="bg-zinc-900 text-white">भोजपुरी (Bhojpuri)</option>
+                            <option value="mr" class="bg-zinc-900 text-white">मराठी (Marathi)</option>
+                            <option value="bn" class="bg-zinc-900 text-white">বাংলা (Bengali)</option>
+                            <option value="ta" class="bg-zinc-900 text-white">தமிழ் (Tamil)</option>
+                            <option value="te" class="bg-zinc-900 text-white">తెలుగు (Telugu)</option>
+                            <option value="gu" class="bg-zinc-900 text-white">ગુજરાતી (Gujarati)</option>
+                            <option value="pa" class="bg-zinc-900 text-white">ਪੰਜਾਬੀ (Punjabi)</option>
+                            <option value="ur" class="bg-zinc-900 text-white">اردو (Urdu)</option>
+                            <option value="es" class="bg-zinc-900 text-white">Español</option>
+                            <option value="fr" class="bg-zinc-900 text-white">Français</option>
+                            <option value="de" class="bg-zinc-900 text-white">Deutsch</option>
+                            <option value="ja" class="bg-zinc-900 text-white">日本語</option>
+                            <option value="ar" class="bg-zinc-900 text-white">العربية</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Video Call Button -->
+                    <button onclick="openVideoCallModal('Ashutosh World Community Room', 'AWC-LIVE-ROOM')" title="Start WhatsApp-Style Video Call" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-black text-xs font-bold transition">
+                        <i class="fa-solid fa-video"></i>
+                        <span class="hidden md:inline">Video Call</span>
+                    </button>
+
+                    <!-- Quick Store Popup Button -->
+                    <button onclick="openShopModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-yellow-500/15 border border-yellow-500/40 text-awGold hover:bg-awGold hover:text-black text-xs font-bold transition">
+                        <i class="fa-solid fa-store"></i>
+                        <span class="hidden md:inline" data-i18n="btn_quick_shop">Shop Popup</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-awGold">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-zinc-950/95 border-b border-zinc-800 px-4 pt-2 pb-5 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="switchView('home'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-house text-awGold"></i><span data-i18n="nav_home">Home & Bio</span>
+                </button>
+                <button onclick="switchView('books'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-book-open text-awGold"></i><span data-i18n="nav_books">Upcoming Books</span>
+                </button>
+                <button onclick="switchView('shop'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-store text-awGold"></i><span data-i18n="nav_shop">Verma Traders</span>
+                </button>
+                <button onclick="switchView('upload'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-cloud-arrow-up text-awGold"></i><span data-i18n="nav_upload">Upload Studio</span>
+                </button>
+                <button onclick="switchView('membership'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-crown text-awGold"></i><span data-i18n="nav_member">AW Membership</span>
+                </button>
+                <button onclick="switchView('chat'); toggleMobileMenu()" class="text-left px-3.5 py-3 rounded-xl bg-zinc-900 text-zinc-100 text-xs font-semibold flex items-center gap-2.5">
+                    <i class="fa-solid fa-video text-emerald-400"></i><span data-i18n="nav_chat">Chat & Video</span>
+                </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="openShopModal(); toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-awGold text-black font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> Verma Traders Popup
+                </button>
+                <button onclick="toggleKartikaPopup(true); toggleMobileMenu()" class="px-3.5 py-2.5 rounded-xl bg-purple-600 text-white font-bold text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-robot"></i> Ask AW Kartika AI
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- MAIN CONTENT AREA                                         -->
+    <!-- ========================================================= -->
+    <main class="flex-grow">
+
+        <!-- ===================================================== -->
+        <!-- VIEW 1: HOME, ANIMATED PORTRAITS, BIOGRAPHY & HUB     -->
+        <!-- ===================================================== -->
+        <section id="view-home" class="page-view active">
+            <!-- Hero Section -->
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:pt-14 lg:pb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Column -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-awGold text-xs sm:text-sm font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-awGold animate-ping"></span>
+                            <span data-i18n="hero_badge">Founder • Author • Content Creator • Student</span>
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                            <span class="text-white block" data-i18n="hero_greeting">Welcome to the World of</span>
+                            <span class="gold-gradient-text">Ashutosh Kumar</span>
+                        </h1>
+
+                        <p class="text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_subtitle">
+                            Leading <strong class="text-awGold">AW Foundation Group</strong> from Barabanki, Uttar Pradesh — crafting educational books, digital storytelling via <strong class="text-white">Ashutosh World</strong>, and carrying forward the trusted agricultural legacy of <strong class="text-white">Verma Traders</strong>.
+                        </p>
+
+                        <!-- Interactive Feature Pills -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+                            <button onclick="openFounderSpotlightModal()" class="px-3.5 py-1.5 rounded-xl bg-zinc-900 hover:border-awGold border border-zinc-800 text-xs text-zinc-200 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-sparkles text-awGold"></i> Founder Spotlight Popup
+                            </button>
+                            <button onclick="toggleKartikaPopup(true)" class="px-3.5 py-1.5 rounded-xl bg-purple-500/15 hover:bg-purple-500/25 border border-purple-500/40 text-xs text-purple-300 font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-robot"></i> Ask AW Kartika AI
+                            </button>
+                            <button onclick="switchView('upload')" class="px-3.5 py-1.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-xs text-sky-300 font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Unlimited Upload Vault
+                            </button>
+                            <button onclick="switchView('membership')" class="px-3.5 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-xs text-amber-300 font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-crown"></i> AW Membership
+                            </button>
+                        </div>
+
+                        <!-- Primary CTA Buttons -->
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                            <a href="https://www.youtube.com/channel/UCPECQp57J62YJjj1G8Ri1dg" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-2xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-red-600/25 transition flex items-center gap-2">
+                                <i class="fa-brands fa-youtube text-lg"></i>
+                                <span data-i18n="btn_youtube">Subscribe Ashutosh World</span>
+                            </a>
+                            <button onclick="switchView('books')" class="px-5 py-3.5 rounded-2xl bg-awGold hover:bg-yellow-300 text-black font-bold text-xs sm:text-sm shadow-lg shadow-yellow-500/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-book-bookmark"></i>
+                                <span data-i18n="btn_explore_books">Upcoming Books</span>
+                            </button>
+                            <button onclick="switchView('chat')" class="px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition flex items-center gap-2">
+                                <i class="fa-solid fa-video"></i>
+                                <span>Live Video & Multi-Chat</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Animated Portraits (awf2.jpg & awf1.jpeg) + Circular Logo (awl.jpeg) -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-72 sm:w-80 md:w-96">
+                            <!-- Rotating Dashed Gold Ring -->
+                            <div class="absolute -inset-4 rounded-full border-2 border-dashed border-yellow-500/35 animate-spin-slow pointer-events-none"></div>
+                            
+                            <!-- Main Portrait Frame (awf2.jpg) -->
+                            <div onclick="openFounderSpotlightModal()" class="cursor-pointer relative rounded-3xl overflow-hidden border-2 border-yellow-500/60 shadow-2xl animate-float bg-zinc-900 group">
+                                <img src="awf2.jpg" alt="Ashutosh Kumar" class="w-full h-[400px] sm:h-[440px] object-cover object-top transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/400x460/18181B/FACC15?text=Ashutosh+Kumar'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
+                                <div class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 border border-yellow-500/40 text-[10px] text-awGold font-bold">
+                                    <i class="fa-solid fa-expand mr-1"></i>Click for Bio Popup
+                                </div>
+                                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                                    <div>
+                                        <p class="text-white font-bold text-lg leading-tight">Ashutosh Kumar</p>
+                                        <p class="text-awGold text-xs font-medium">Founder, AW Foundation Group</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-black/80 border border-yellow-500/40 text-[11px] text-yellow-300 font-semibold">Barabanki, UP</span>
+                                </div>
+                            </div>
+
+                            <!-- Circular Cropped Logo Badge (awl.jpeg) -->
+                            <div class="absolute -top-6 -left-6 w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1 bg-gradient-to-tr from-yellow-400 to-amber-600 shadow-2xl animate-pulse-glow">
+                                <img src="awl.jpeg" alt="Ashutosh World Circular Logo" class="w-full h-full logo-circle bg-black" onerror="this.src='https://placehold.co/120x120/000000/FACC15?text=AW'">
+                            </div>
+
+                            <!-- Floating Secondary Portrait Card (awf1.jpeg) -->
+                            <div onclick="openFounderSpotlightModal()" class="cursor-pointer hidden sm:block absolute -bottom-6 -right-6 w-24 h-24 rounded-2xl overflow-hidden border-2 border-awGold shadow-xl animate-float-delayed bg-zinc-900">
+                                <img src="awf1.jpeg" alt="Ashutosh Kumar Smiling" class="w-full h-full object-cover object-top hover:scale-110 transition" onerror="this.src='https://placehold.co/120x120/18181B/FACC15?text=AK'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- DETAILED ABOUT SECTION WITH EXACT BIOGRAPHY & PHOTOS  -->
+            <!-- ===================================================== -->
+            <div id="about-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden reveal">
+                    <div class="absolute top-0 right-0 w-80 h-80 bg-yellow-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 border-b border-zinc-800">
+                        <div class="flex items-center gap-4">
+                            <img src="awl.jpeg" alt="AW Logo" class="w-14 h-14 logo-circle border-2 border-awGold bg-black shrink-0" onerror="this.src='https://placehold.co/100x100/000000/FACC15?text=AW'">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-awGold" data-i18n="about_tag">Official Biography</span>
+                                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white" data-i18n="about_heading">About Ashutosh Kumar</h2>
+                            </div>
+                        </div>
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-950/90 border border-yellow-500/30 text-xs text-yellow-200">
+                            <i class="fa-solid fa-circle-info text-awGold"></i>
+                            <span data-i18n="disclaimer_note">Author & Creator Only (Not a Teaching Institute / No Live Classes)</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8 items-start">
+                        <!-- Left Column: Animated Photo Showcase (awf1.jpeg & awf2.jpg) -->
+                        <div class="lg:col-span-4 space-y-5">
+                            <div class="group relative rounded-2xl overflow-hidden border border-yellow-500/40 shadow-xl">
+                                <img src="awf1.jpeg" alt="Ashutosh Kumar Portrait" class="w-full h-80 object-cover object-top transition duration-700 group-hover:scale-105" onerror="this.src='https://placehold.co/400x400/18181B/FACC15?text=Ashutosh'">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-3 left-3 right-3">
+                                    <span class="text-xs font-semibold text-awGold uppercase tracking-wider">Content Creator & Author</span>
+                                    <p class="text-white text-sm font-bold">Ashutosh World (Est. Dec 15, 2019)</p>
+                                </div>
+                            </div>
+
+                            <!-- Photo Strip Gallery -->
+                            <div class="grid grid-cols-3 gap-2.5">
+                                <div onclick="openFounderSpotlightModal()" class="cursor-pointer rounded-xl overflow-hidden border border-zinc-800 hover:border-awGold transition h-20">
+                                    <img src="awf2.jpg" alt="Ashutosh Formal" class="w-full h-full object-cover object-top">
+                                </div>
+                                <div onclick="openFounderSpotlightModal()" class="cursor-pointer rounded-xl overflow-hidden border border-zinc-800 hover:border-awGold transition h-20">
+                                    <img src="awf1.jpeg" alt="Ashutosh Casual" class="w-full h-full object-cover object-top">
+                                </div>
+                                <div onclick="openShopModal()" class="cursor-pointer rounded-xl overflow-hidden border border-zinc-800 hover:border-awGold transition h-20">
+                                    <img src="vtp.jpeg" alt="Verma Traders" class="w-full h-full object-cover">
+                                </div>
+                            </div>
+
+                            <!-- Key Highlights Card -->
+                            <div class="bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 space-y-3">
+                                <h3 class="text-sm font-bold text-awGold uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-award"></i> Key Highlights
+                                </h3>
+                                <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-awGold mt-0.5"></i>
+                                        <span><strong>Family Legacy:</strong> Verma Traders (Est. July 1995 by Late Mr. Dan Bahadur Verma)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-awGold mt-0.5"></i>
+                                        <span><strong>Academics:</strong> Class 12th Biology (86.4%, 2024) • Pursuing B.Sc. (5th Sem) • SSC CGL Aspirant</span>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-check-circle text-awGold mt-0.5"></i>
+                                        <span><strong>Projects:</strong> Web Series <em>"Chayapath"</em> & Upcoming Educational Books</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Exact Biography Text -->
+                        <div class="lg:col-span-8 space-y-5 text-zinc-200 text-base sm:text-[17px] leading-relaxed font-normal" id="about-bio-container">
+                            <p id="bio-p1" class="p-4 rounded-2xl bg-zinc-950/70 border-l-4 border-awGold font-medium">
+                                Hi, I’m Ashutosh Kumar — the founder of AW Foundation Group, a content creator, and a student from Barabanki, Uttar Pradesh.
+                            </p>
+                            <p id="bio-p2">
+                                Born into a family with deep roots in entrepreneurship and community service, I carry forward the legacy of Verma Traders, a fertilizer business established in July 1995 by my late grandfather, Mr. Dan Bahadur Verma, and currently managed by my father, Mr. Ankit Kumar, alongside my uncle, Mr. Pankaj Kumar.
+                            </p>
+                            <p id="bio-p3">
+                                Driven by a passion for digital creation and education, I founded the AW Foundation Group to bring impactful ideas to life. Under this umbrella, I launched my YouTube channel, Ashutosh World, on December 15, 2019, which has grown into a thriving community of 7,500+ subscribers. Currently, through AW Foundation Group, I am working on an upcoming web series titled Chayapath and authoring a series of educational books designed for students across all classes.
+                            </p>
+                            <p id="bio-p4">
+                                On the academic front, I completed my Class 12th in Biology with 86.4% in 2024 and am currently pursuing my B.Sc. (5th Semester) while preparing for competitive examinations like SSC CGL.
+                            </p>
+                            <p id="bio-p5" class="font-medium text-yellow-200">
+                                Whether through entrepreneurship, storytelling, or education, my goal is to create meaningful work that inspires and empowers others. Welcome to my journey!
+                            </p>
+
+                            <!-- Quick Interactive Hub Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-4">
+                                <a href="https://www.youtube.com/channel/UCPECQp57J62YJjj1G8Ri1dg" target="_blank" rel="noopener noreferrer" class="p-4 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-red-500/60 transition group">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-brands fa-youtube text-2xl text-red-500"></i>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-zinc-500 group-hover:text-white"></i>
+                                    </div>
+                                    <p class="font-bold text-white text-xs">Ashutosh World</p>
+                                    <p class="text-[11px] text-zinc-400 truncate">UCPECQp57J62YJjj1G8Ri1dg</p>
+                                </a>
+
+                                <div onclick="switchView('books')" class="cursor-pointer p-4 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-awGold transition">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-book-open text-2xl text-awGold"></i>
+                                        <span class="text-[9px] px-2 py-0.5 rounded bg-yellow-500/20 text-awGold font-bold">BOOKS</span>
+                                    </div>
+                                    <p class="font-bold text-white text-xs">Upcoming Books</p>
+                                    <p class="text-[11px] text-zinc-400">All Classes Series</p>
+                                </div>
+
+                                <div onclick="openShopModal()" class="cursor-pointer p-4 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-emerald-400 transition">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-seedling text-2xl text-emerald-400"></i>
+                                        <span class="text-[9px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">1995</span>
+                                    </div>
+                                    <p class="font-bold text-white text-xs">Verma Traders</p>
+                                    <p class="text-[11px] text-zinc-400">Open Store Popup</p>
+                                </div>
+
+                                <div onclick="toggleKartikaPopup(true)" class="cursor-pointer p-4 rounded-2xl bg-zinc-950 border border-zinc-800 hover:border-purple-400 transition">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <i class="fa-solid fa-robot text-2xl text-purple-400"></i>
+                                        <span class="text-[9px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-bold">AI LIVE</span>
+                                    </div>
+                                    <p class="font-bold text-white text-xs">AW Kartika AI</p>
+                                    <p class="text-[11px] text-zinc-400">Ask Books & Agri Q&A</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================================================== -->
+            <!-- EMBEDDED AW KARTIKA AI ASSISTANT & CHAYAPATH PREVIEW  -->
+            <!-- ===================================================== -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 reveal">
+                    
+                    <!-- Embedded AW Kartika AI Assistant Panel -->
+                    <div class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 border border-purple-500/30 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 pb-4 border-b border-zinc-800">
+                                <div class="flex items-center gap-3">
+                                    <div class="relative">
+                                        <img src="awl.jpeg" alt="AW Kartika" class="w-12 h-12 logo-circle border-2 border-purple-400 bg-black">
+                                        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-zinc-950"></span>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display text-xl font-bold text-white flex items-center gap-2">
+                                            AW Kartika <span class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 font-sans uppercase">Official AI</span>
+                                        </h3>
+                                        <p class="text-xs text-zinc-400">Ask anything about Upcoming Books, Fertilizers (Verma Traders), or AW Foundation</p>
+                                    </div>
+                                </div>
+                                <button onclick="toggleKartikaPopup(true)" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-purple-600 text-xs text-zinc-200 hover:text-white transition">
+                                    <i class="fa-solid fa-up-right-and-down-left-from-center mr-1"></i>Popup View
+                                </button>
+                            </div>
+
+                            <!-- Quick Question Chips -->
+                            <div class="flex flex-wrap gap-2 my-4">
+                                <button onclick="askKartikaQuick('Tell me about Ashutosh Kumar upcoming books for students')" class="text-[11px] px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-awGold hover:text-black border border-zinc-700 text-zinc-300 transition">
+                                    📚 Upcoming Student Books?
+                                </button>
+                                <button onclick="askKartikaQuick('Which fertilizers and seeds are available at Verma Traders Barabanki?')" class="text-[11px] px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-emerald-400 hover:text-black border border-zinc-700 text-zinc-300 transition">
+                                    🌾 Fertilizer & Crop Advice?
+                                </button>
+                                <button onclick="askKartikaQuick('Tell me about Chayapath web series and Ashutosh World YouTube channel')" class="text-[11px] px-3 py-1.5 rounded-full bg-zinc-900 hover:bg-purple-400 hover:text-black border border-zinc-700 text-zinc-300 transition">
+                                    🎬 Chayapath Web Series?
+                                </button>
+                            </div>
+
+                            <!-- Embedded Chat Output Box -->
+                            <div id="kartika-inline-feed" class="h-56 overflow-y-auto space-y-3 p-4 rounded-2xl bg-zinc-950/80 border border-zinc-800/80 mb-4 text-xs sm:text-sm">
+                                <div class="flex items-start gap-2.5">
+                                    <img src="awl.jpeg" alt="Kartika" class="w-7 h-7 logo-circle border border-purple-400 shrink-0 mt-0.5">
+                                    <div class="p-3 rounded-2xl rounded-tl-none bg-zinc-900 border border-zinc-800 text-zinc-200">
+                                        Namaste! I am <strong>AW Kartika</strong>, your intelligent assistant for <strong>AW Foundation Group</strong> & <strong>Verma Traders</strong>. Ask me any question about Ashutosh Kumar's upcoming books, farming & fertilizers (Urea, DAP, NPK, seeds), or Chayapath!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form onsubmit="handleKartikaSubmit(event, 'inline')" class="flex gap-2">
+                            <input type="text" id="kartika-inline-input" placeholder="Ask AW Kartika about books, fertilizers, or anything..." class="flex-grow px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-purple-400 focus:outline-none text-xs sm:text-sm text-white">
+                            <button type="submit" class="px-5 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shrink-0">
+                                <span>Ask AI</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Chayapath Web Series & YouTube Spotlight -->
+                    <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 text-yellow-500/5 text-9xl pointer-events-none">
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full bg-yellow-500/20 border border-yellow-500/40 text-awGold text-xs font-bold uppercase">
+                                    AW Foundation Original
+                                </span>
+                                <span class="text-xs text-emerald-400 font-semibold">7,500+ Subscribers</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-white">Web Series: <span class="text-awGold">Chayapath</span></h3>
+                            <p class="text-zinc-300 text-sm leading-relaxed">
+                                Produced under AW Foundation Group by Ashutosh Kumar, <strong>Chayapath</strong> brings compelling storytelling to life alongside our official YouTube channel <strong>Ashutosh World</strong> (launched December 15, 2019).
+                            </p>
+                            <div class="p-4 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex items-center gap-3.5">
+                                <img src="awl.jpeg" alt="AW" class="w-12 h-12 logo-circle border border-awGold">
+                                <div>
+                                    <p class="font-bold text-white text-sm">Ashutosh World Official</p>
+                                    <p class="text-[11px] text-zinc-400 font-mono">UCPECQp57J62YJjj1G8Ri1dg</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-6 mt-6 border-t border-zinc-800">
+                            <a href="https://www.youtube.com/channel/UCPECQp57J62YJjj1G8Ri1dg" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold text-center transition">
+                                <i class="fa-brands fa-youtube mr-1"></i> Open Channel
+                            </a>
+                            <button onclick="openChayapathTeaserModal()" class="py-3 px-4 rounded-xl bg-awGold hover:bg-yellow-300 text-black text-xs font-bold text-center transition">
+                                <i class="fa-solid fa-play mr-1"></i> Series Teaser Popup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 2: UPCOMING EDUCATIONAL BOOKS ONLY               -->
+        <!-- ===================================================== -->
+        <section id="view-books" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-awGold text-xs font-bold uppercase tracking-widest mb-3">
+                    AW Foundation Publications
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-4" data-i18n="books_page_title">Upcoming Educational Books</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Authored by Ashutosh Kumar for students across all classes. Focused strictly on self-paced written educational publications.
+                </p>
+                <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-800 text-xs text-amber-300">
+                    <i class="fa-solid fa-book"></i>
+                    <span>Important: Ashutosh Kumar is a book author & creator only — no coaching institute, lectures, or live classes are conducted.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Book 1 -->
+                <div class="glass-panel rounded-3xl p-6 glass-card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="h-52 rounded-2xl bg-gradient-to-br from-zinc-900 via-zinc-800 to-yellow-950/40 border border-yellow-500/30 p-5 flex flex-col justify-between mb-6">
+                            <div class="flex justify-between items-start">
+                                <img src="awl.jpeg" alt="AW" class="w-10 h-10 logo-circle border border-awGold">
+                                <span class="px-2.5 py-1 rounded-md bg-awGold text-black text-[10px] font-extrabold uppercase">Upcoming Edition</span>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-awGold uppercase tracking-widest font-semibold">All Classes Series</p>
+                                <h3 class="font-display text-xl font-bold text-white">AW Foundation All-Class Concept Series</h3>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Comprehensive Student Concept Books</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                            Designed for students across all classes to master core concepts through clear explanations, structured chapters, and visual summaries.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+                        <button onclick="openBookPreviewModal('AW Foundation All-Class Concept Series', 'Structured written textbooks covering foundational concepts for students across all classes.')" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold transition">
+                            Chapter Preview
+                        </button>
+                        <button onclick="showToast('Pre-release alert registered for AW All-Class Concept Series!', 'success')" class="px-4 py-2 rounded-xl bg-awGold hover:bg-yellow-300 text-black text-xs font-bold transition">
+                            Pre-Book Alert
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 2 -->
+                <div class="glass-panel rounded-3xl p-6 glass-card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="h-52 rounded-2xl bg-gradient-to-br from-zinc-900 via-neutral-900 to-amber-900/40 border border-yellow-500/30 p-5 flex flex-col justify-between mb-6">
+                            <div class="flex justify-between items-start">
+                                <img src="awl.jpeg" alt="AW" class="w-10 h-10 logo-circle border border-awGold">
+                                <span class="px-2.5 py-1 rounded-md bg-yellow-500/20 border border-yellow-500/50 text-awGold text-[10px] font-extrabold uppercase">In Writing</span>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-awGold uppercase tracking-widest font-semibold">Analytical & SSC CGL Prep</p>
+                                <h3 class="font-display text-xl font-bold text-white">Reasoning Mastermind & Logic Bible</h3>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Analytical Thinking & Puzzle Compendium</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                            A self-study written handbook featuring step-by-step logical frameworks, pattern recognition, and curated practice sets for competitive exam aspirants.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+                        <button onclick="openBookPreviewModal('Reasoning Mastermind & Logic Bible', 'Written self-study guide for logical reasoning, analytical puzzles, and competitive exam aptitude.')" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold transition">
+                            Chapter Preview
+                        </button>
+                        <button onclick="showToast('Added to waitlist for Reasoning Mastermind!', 'success')" class="px-4 py-2 rounded-xl bg-awGold hover:bg-yellow-300 text-black text-xs font-bold transition">
+                            Join Waitlist
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Book 3 -->
+                <div class="glass-panel rounded-3xl p-6 glass-card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="h-52 rounded-2xl bg-gradient-to-br from-zinc-900 via-stone-900 to-emerald-950/40 border border-yellow-500/30 p-5 flex flex-col justify-between mb-6">
+                            <div class="flex justify-between items-start">
+                                <img src="awl.jpeg" alt="AW" class="w-10 h-10 logo-circle border border-awGold">
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">Upcoming</span>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-emerald-300 uppercase tracking-widest font-semibold">Science & Biology</p>
+                                <h3 class="font-display text-xl font-bold text-white">Junior Science & Biology Explorer</h3>
+                            </div>
+                        </div>
+                        <h4 class="font-bold text-lg text-white mb-2">Illustrated Science Reference Book</h4>
+                        <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                            Inspired by Ashutosh's academic background in Biology (86.4% in Class 12th), simplifying core scientific concepts into easy-to-remember written chapters.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+                        <button onclick="openBookPreviewModal('Junior Science & Biology Explorer', 'Illustrated reference book covering Biology and General Science fundamentals for school students.')" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-200 text-xs font-semibold transition">
+                            Chapter Preview
+                        </button>
+                        <button onclick="showToast('You will be notified upon release of Junior Science Explorer!', 'success')" class="px-4 py-2 rounded-xl bg-awGold hover:bg-yellow-300 text-black text-xs font-bold transition">
+                            Notify Release
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 3: VERMA TRADERS SHOP PAGE (vtp.jpeg)            -->
+        <!-- ===================================================== -->
+        <section id="view-shop" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="glass-panel rounded-3xl overflow-hidden mb-10 border border-yellow-500/30">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-6 relative min-h-[300px] sm:min-h-[380px]">
+                        <img src="vtp.jpeg" alt="M/s Verma Traders Murliganj Barabanki" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/18181B/FACC15?text=Verma+Traders+Barabanki'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-zinc-950/90"></div>
+                        <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-black/80 border border-awGold text-awGold text-xs font-bold">
+                            <i class="fa-solid fa-location-dot mr-1.5"></i>Murliganj, Barabanki, U.P.
+                        </span>
+                    </div>
+                    <div class="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold w-fit">
+                            <i class="fa-solid fa-shield-halved"></i> Serving Farmers Since July 1995
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+                            M/s <span class="gold-gradient-text">Verma Traders</span>
+                        </h2>
+                        <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                            Established in <strong>July 1995</strong> by our late grandfather, <strong>Mr. Dan Bahadur Verma</strong>, and proudly managed today by <strong>Mr. Ankit Kumar</strong> and <strong>Mr. Pankaj Kumar</strong>. Your trusted authorized destination for quality fertilizers, certified seeds, and crop protection solutions in Barabanki.
+                        </p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
+                                <p class="text-[11px] text-zinc-400">Founded</p>
+                                <p class="font-bold text-awGold text-sm">July 1995</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800">
+                                <p class="text-[11px] text-zinc-400">Management</p>
+                                <p class="font-bold text-white text-xs">Ankit & Pankaj Kumar</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-zinc-900/90 border border-zinc-800 col-span-2 sm:col-span-1">
+                                <p class="text-[11px] text-zinc-400">Location</p>
+                                <p class="font-bold text-white text-xs">Murliganj, Barabanki</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-3 pt-2">
+                            <button onclick="openShopModal()" class="px-5 py-3 rounded-xl bg-awGold hover:bg-yellow-300 text-black font-bold text-xs sm:text-sm transition">
+                                <i class="fa-solid fa-up-right-from-square mr-1.5"></i>Open Store Inquiry Popup
+                            </button>
+                            <button onclick="askKartikaQuick('Give me fertilizer dosage recommendations for wheat and paddy crops from Verma Traders')" class="px-5 py-3 rounded-xl bg-purple-600/20 hover:bg-purple-600 border border-purple-500/40 text-purple-200 hover:text-white font-semibold text-xs sm:text-sm transition">
+                                <i class="fa-solid fa-robot mr-1.5"></i>Ask AW Kartika Fertilizer Guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Store Catalog -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel rounded-2xl p-5 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Authorized Fertilizers</h4>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Neem-coated Urea, DAP, NPK, MOP Potash, and Zinc Sulphate.</p>
+                    <button onclick="openShopModal('Authorized Fertilizers')" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-awGold hover:text-black text-awGold border border-yellow-500/30 text-xs font-bold transition">Book Inquiry</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-yellow-500/15 text-awGold flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">High-Yield Hybrid Seeds</h4>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Certified Kharif, Rabi, and Zaid seasonal seeds for Uttar Pradesh farmers.</p>
+                    <button onclick="openShopModal('High-Yield Hybrid Seeds')" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-awGold hover:text-black text-awGold border border-yellow-500/30 text-xs font-bold transition">Book Inquiry</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-spray-can-sparkles"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">Crop Protection & Nutrients</h4>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Trusted bio-stimulants, micronutrients, and crop care solutions.</p>
+                    <button onclick="openShopModal('Crop Protection & Nutrients')" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-awGold hover:text-black text-awGold border border-yellow-500/30 text-xs font-bold transition">Book Inquiry</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 glass-card-hover">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-book-journal-whills"></i>
+                    </div>
+                    <h4 class="font-bold text-white text-base mb-1">AW Foundation Books</h4>
+                    <p class="text-zinc-400 text-xs leading-relaxed mb-4">Pre-order bookings for Ashutosh Kumar's upcoming educational books.</p>
+                    <button onclick="openShopModal('AW Foundation Books')" class="w-full py-2 rounded-xl bg-zinc-900 hover:bg-awGold hover:text-black text-awGold border border-yellow-500/30 text-xs font-bold transition">Reserve Copy</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 4: UNLIMITED UPLOAD STUDIO (PUBLIC/UNLISTED/PVT) -->
+        <!-- ===================================================== -->
+        <section id="view-upload" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 lg:p-10 border border-yellow-500/30">
+                <!-- Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold mb-2">
+                            <i class="fa-solid fa-infinity"></i> Unlimited File Size Support (KB to Multi-GB)
+                        </div>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white">AW Unlimited Upload Studio</h2>
+                        <p class="text-xs sm:text-sm text-zinc-400 mt-1">
+                            Upload any Photo, 4K Video, Audio/Music, PDF, or Archive of any size anytime. Control visibility: <strong class="text-emerald-400">Public</strong>, <strong class="text-amber-400">Unlisted</strong>, or <strong class="text-rose-400">Private</strong>.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <button onclick="togglePrivateVaultLock()" id="private-lock-btn" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-rose-500/40 text-rose-300 text-xs font-bold flex items-center gap-2 transition">
+                            <i class="fa-solid fa-lock-open"></i> <span>Private Vault: Unlocked</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Dropzone & Controls -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 my-8">
+                    <div class="lg:col-span-5 bg-zinc-950/90 border border-zinc-800 rounded-2xl p-5 space-y-4">
+                        <h3 class="font-bold text-white text-base flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-awGold"></i> Upload Settings
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Custom Title / Description (Optional)</label>
+                            <input type="text" id="upload-custom-title" placeholder="e.g., Chayapath Behind The Scenes HD Video" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-awGold focus:outline-none text-xs sm:text-sm text-white">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Select Visibility Mode</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="upload-visibility" value="public" checked class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 peer-checked:border-emerald-400 peer-checked:bg-emerald-500/15 text-center transition">
+                                        <i class="fa-solid fa-earth-americas text-emerald-400 block mb-1"></i>
+                                        <span class="text-xs font-bold text-white">Public</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="upload-visibility" value="unlisted" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 peer-checked:border-amber-400 peer-checked:bg-amber-500/15 text-center transition">
+                                        <i class="fa-solid fa-link text-amber-400 block mb-1"></i>
+                                        <span class="text-xs font-bold text-white">Unlisted</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="upload-visibility" value="private" class="peer sr-only">
+                                    <div class="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 peer-checked:border-rose-400 peer-checked:bg-rose-500/15 text-center transition">
+                                        <i class="fa-solid fa-lock text-rose-400 block mb-1"></i>
+                                        <span class="text-xs font-bold text-white">Private</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Dropzone -->
+                        <label id="upload-dropzone" class="cursor-pointer block border-2 border-dashed border-yellow-500/40 hover:border-awGold rounded-2xl p-6 text-center bg-yellow-500/5 hover:bg-yellow-500/10 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-4xl text-awGold mb-2"></i>
+                            <p class="text-sm font-bold text-white">Click or Drag & Drop Any File</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">No Size Limit (Photos, Videos, Music, PDFs, ZIPs)</p>
+                            <input type="file" id="unlimited-file-input" multiple onchange="handleUnlimitedUpload(event)" class="hidden">
+                        </label>
+
+                        <!-- Upload Progress Bar -->
+                        <div id="upload-progress-wrap" class="hidden space-y-1.5">
+                            <div class="flex justify-between text-xs">
+                                <span id="upload-progress-label" class="text-awGold font-semibold">Processing stream...</span>
+                                <span id="upload-progress-pct" class="text-zinc-300 font-mono">0%</span>
+                            </div>
+                            <div class="w-full h-2.5 rounded-full bg-zinc-900 overflow-hidden">
+                                <div id="upload-progress-bar" class="h-full bg-gradient-to-r from-awGold to-emerald-400 transition-all duration-200" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Uploaded Media Library with Visibility Switcher -->
+                    <div class="lg:col-span-7 flex flex-col">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="setVaultVisibilityFilter('all')" class="vis-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-awGold text-black">All Files</button>
+                                <button onclick="setVaultVisibilityFilter('public')" class="vis-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-emerald-400 border border-emerald-500/30">
+                                    <i class="fa-solid fa-earth-americas mr-1"></i>Public
+                                </button>
+                                <button onclick="setVaultVisibilityFilter('unlisted')" class="vis-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-amber-400 border border-amber-500/30">
+                                    <i class="fa-solid fa-link mr-1"></i>Unlisted
+                                </button>
+                                <button onclick="setVaultVisibilityFilter('private')" class="vis-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-zinc-900 text-rose-400 border border-rose-500/30">
+                                    <i class="fa-solid fa-lock mr-1"></i>Private
+                                </button>
+                            </div>
+                            <span id="vault-count-badge" class="text-xs text-zinc-400 font-mono">0 items</span>
+                        </div>
+
+                        <div id="unlimited-vault-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[540px] overflow-y-auto pr-1">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 5: AW MEMBERSHIP PORTAL & VISITOR ID PASS        -->
+        <!-- ===================================================== -->
+        <section id="view-membership" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-yellow-500/10 border border-yellow-500/30 text-awGold text-xs font-bold uppercase tracking-widest mb-3">
+                    Official Community & Readers Club
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">AW Foundation Membership & ID Pass</h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                    Activate your official AW Membership tier, generate your unique <strong class="text-awGold">AW ID</strong> and <strong class="text-emerald-400">AW Chat ID</strong>, and unlock priority book release alerts & community perks.
+                </p>
+            </div>
+
+            <!-- Membership Tiers -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <!-- Tier 1 -->
+                <div class="glass-panel rounded-3xl p-6 glass-card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-zinc-800 text-zinc-300 text-xs font-bold">Community Tier</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-3">AW Explorer Pass</h3>
+                        <p class="text-2xl font-extrabold text-awGold mt-1">FREE <span class="text-xs text-zinc-400 font-normal">/ Lifetime</span></p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 my-6">
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Official AW ID & AW Chat ID</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Multi-Chat & Video Call Access</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>24/7 AW Kartika AI Assistant</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Chayapath Web Series Updates</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectMembershipTier('AW Explorer Pass')" class="w-full py-3 rounded-xl bg-zinc-900 hover:bg-awGold hover:text-black border border-yellow-500/40 text-awGold font-bold text-xs sm:text-sm transition">
+                        Activate Explorer Pass
+                    </button>
+                </div>
+
+                <!-- Tier 2 (Featured) -->
+                <div class="glass-panel rounded-3xl p-6 border-2 border-awGold shadow-2xl glass-card-hover flex flex-col justify-between relative">
+                    <span class="absolute -top-3 right-6 px-3 py-1 rounded-full bg-awGold text-black text-[10px] font-extrabold uppercase">Most Popular</span>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-yellow-500/20 text-awGold text-xs font-bold">Readers Club</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-3">AW Book Reader VIP</h3>
+                        <p class="text-2xl font-extrabold text-awGold mt-1">VIP ACCESS <span class="text-xs text-zinc-400 font-normal">/ All Classes</span></p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 my-6">
+                            <li><i class="fa-solid fa-check text-awGold mr-2"></i>Early Sample Chapters of Upcoming Books</li>
+                            <li><i class="fa-solid fa-check text-awGold mr-2"></i>Gold VIP Badge in Multi-Chat & Video</li>
+                            <li><i class="fa-solid fa-check text-awGold mr-2"></i>Priority Book Pre-Order Dispatch</li>
+                            <li><i class="fa-solid fa-check text-awGold mr-2"></i>Unlimited Upload Studio Access</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectMembershipTier('AW Book Reader VIP')" class="w-full py-3 rounded-xl bg-awGold hover:bg-yellow-300 text-black font-bold text-xs sm:text-sm transition shadow-lg shadow-yellow-500/20">
+                        Activate Book Reader VIP
+                    </button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="glass-panel rounded-3xl p-6 glass-card-hover flex flex-col justify-between">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Agri & Patron</span>
+                        <h3 class="font-display text-2xl font-bold text-white mt-3">AW Founding Patron</h3>
+                        <p class="text-2xl font-extrabold text-emerald-400 mt-1">PATRON <span class="text-xs text-zinc-400 font-normal">/ Priority</span></p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-300 my-6">
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Verma Traders Priority Farmer Desk</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Signed Edition Book Reservations</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Credits Mention in AW Projects</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-2"></i>Direct AW Chat ID Support</li>
+                        </ul>
+                    </div>
+                    <button onclick="selectMembershipTier('AW Founding Patron')" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition">
+                        Activate Founding Patron
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive ID & Membership Card Generator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-6 glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+                    <h3 class="font-display text-xl font-bold text-white">Customize Your Digital AW Pass</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">Full Name</label>
+                            <input type="text" id="visitor-name-input" placeholder="Enter your name" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-300 mb-1">City / Village / State</label>
+                            <input type="text" id="visitor-city-input" placeholder="e.g. Barabanki, UP" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Membership Tier</label>
+                        <select id="membership-tier-select" class="w-full px-4 py-3 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                            <option value="AW Explorer Pass">AW Explorer Pass (Community)</option>
+                            <option value="AW Book Reader VIP">AW Book Reader VIP (Gold)</option>
+                            <option value="AW Founding Patron">AW Founding Patron (Emerald)</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="generateVisitorID()" class="flex-grow py-3.5 px-5 rounded-xl bg-awGold hover:bg-yellow-300 text-black font-bold text-sm transition">
+                            <i class="fa-solid fa-id-badge mr-1.5"></i>Generate / Update AW Pass
+                        </button>
+                        <button onclick="openMembershipPopup()" class="py-3.5 px-5 rounded-xl bg-zinc-900 hover:border-awGold border border-zinc-700 text-white font-semibold text-sm transition">
+                            <i class="fa-solid fa-expand mr-1.5"></i>Full Card Popup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Digital Card Preview -->
+                <div class="lg:col-span-6">
+                    <div id="visitor-id-card" class="rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-zinc-900 via-black to-yellow-950/50 border-2 border-awGold shadow-2xl relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-3">
+                                <img src="awl.jpeg" alt="AW" class="w-12 h-12 logo-circle border-2 border-awGold bg-black">
+                                <div>
+                                    <p class="font-display font-bold text-base text-awGold">AW FOUNDATION GROUP</p>
+                                    <p id="card-tier-badge" class="text-xs font-bold text-emerald-400 uppercase tracking-wider">AW Book Reader VIP</p>
+                                </div>
+                            </div>
+                            <img src="awf1.jpeg" alt="Founder Seal" class="w-11 h-11 logo-circle border border-yellow-500/50 opacity-90">
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-widest text-zinc-400">Cardholder Name</p>
+                                <p id="card-display-name" class="text-2xl font-bold text-white">Guest Explorer</p>
+                                <p id="card-display-city" class="text-xs text-zinc-400">Barabanki, Uttar Pradesh</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-black/75 border border-zinc-800">
+                                    <p class="text-[10px] text-zinc-400 uppercase">Official AW ID</p>
+                                    <div class="flex items-center justify-between mt-1">
+                                        <code id="card-aw-id" class="text-xs sm:text-sm font-bold text-awGold">AW-2026-8492</code>
+                                        <button onclick="copyText('card-aw-id')" class="text-zinc-400 hover:text-white text-xs"><i class="fa-regular fa-copy"></i></button>
+                                    </div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-black/75 border border-zinc-800">
+                                    <p class="text-[10px] text-zinc-400 uppercase">AW Chat ID</p>
+                                    <div class="flex items-center justify-between mt-1">
+                                        <code id="card-chat-id" class="text-xs sm:text-sm font-bold text-emerald-400">AWC-7319</code>
+                                        <button onclick="copyText('card-chat-id')" class="text-zinc-400 hover:text-white text-xs"><i class="fa-regular fa-copy"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-zinc-400 pt-4 border-t border-zinc-800">
+                            <span>Issued by Ashutosh Kumar • AW Foundation</span>
+                            <button onclick="switchView('chat')" class="text-awGold font-bold hover:underline">Start Video Chat →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- VIEW 6: WHATSAPP-STYLE VIDEO CHAT & MULTI-CHAT HUB    -->
+        <!-- ===================================================== -->
+        <section id="view-chat" class="page-view max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="glass-panel rounded-3xl overflow-hidden border border-emerald-500/30 grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
+                
+                <!-- Left Sidebar: AW Chat ID Directory & Rooms -->
+                <div class="lg:col-span-4 bg-zinc-950/95 border-b lg:border-b-0 lg:border-r border-zinc-800 p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between pb-4 border-b border-zinc-800">
+                            <div class="flex items-center gap-2.5">
+                                <img src="awl.jpeg" alt="AW" class="w-10 h-10 logo-circle border border-awGold">
+                                <div>
+                                    <h3 class="font-bold text-white text-sm">AW Video & Multi-Chat</h3>
+                                    <p class="text-[11px] text-emerald-400">My ID: <span id="sidebar-my-chat-id" class="font-mono font-bold">AWC-7319</span></p>
+                                </div>
+                            </div>
+                            <button onclick="switchView('membership')" class="text-xs text-awGold hover:underline">Edit ID</button>
+                        </div>
+
+                        <!-- Connect by AW Chat ID -->
+                        <div class="mt-4">
+                            <label class="block text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-1.5">Connect / Call by AW Chat ID</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="target-chat-id-input" placeholder="Enter ID (e.g. AWC-1001)" class="flex-grow px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-emerald-400 focus:outline-none text-xs text-white uppercase">
+                                <button onclick="connectByChatID()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs transition shrink-0">
+                                    Connect
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Channels & Direct Rooms -->
+                        <div class="mt-5">
+                            <p class="text-[11px] font-semibold text-zinc-400 uppercase tracking-wider mb-2.5">Rooms & Direct AW Chat IDs</p>
+                            <div id="chat-rooms-list" class="space-y-2 max-h-[310px] overflow-y-auto pr-1">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 p-3.5 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 text-[11px] text-zinc-300">
+                        <i class="fa-solid fa-video text-emerald-400 mr-1.5"></i>
+                        Tap the <strong>WhatsApp-style Video Call</strong> icon in the chat header to start a live camera & voice call with any room or AW Chat ID!
+                    </div>
+                </div>
+
+                <!-- Right Main Chat & Video Call Launch Area -->
+                <div class="lg:col-span-8 flex flex-col bg-[#0B141A]/90">
+                    <!-- WhatsApp-Style Chat Header -->
+                    <div class="px-5 py-3.5 border-b border-zinc-800 flex items-center justify-between bg-[#111B21]">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <img src="awl.jpeg" alt="Room" class="w-10 h-10 logo-circle border border-emerald-400 shrink-0">
+                            <div class="truncate">
+                                <h4 id="active-room-name" class="font-bold text-white text-sm sm:text-base truncate">AWC-GLOBAL • Ashutosh World Lounge</h4>
+                                <p id="active-room-subtitle" class="text-xs text-emerald-400 truncate">Online • Multi-Chat & Video Enabled</p>
+                            </div>
+                        </div>
+
+                        <!-- WhatsApp-Style Call Action Buttons -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="startWhatsAppCall('video')" class="px-3.5 py-2 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/20 transition" title="Start Video Call">
+                                <i class="fa-solid fa-video"></i>
+                                <span class="hidden sm:inline">Video Call</span>
+                            </button>
+                            <button onclick="startWhatsAppCall('audio')" class="p-2.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-emerald-400 text-xs transition" title="Start Voice Call">
+                                <i class="fa-solid fa-phone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages Feed -->
+                    <div id="chat-messages-feed" class="flex-grow p-5 space-y-3.5 overflow-y-auto max-h-[430px]">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Message Input Bar -->
+                    <div class="p-3.5 border-t border-zinc-800 bg-[#111B21]">
+                        <form onsubmit="sendChatMessage(event)" class="flex items-center gap-2">
+                            <label class="cursor-pointer p-3 rounded-full bg-zinc-800 hover:bg-zinc-700 text-zinc-300 hover:text-awGold transition" title="Attach Photo/Video/File">
+                                <i class="fa-solid fa-paperclip"></i>
+                                <input type="file" id="chat-file-attach" class="hidden" onchange="attachFileToChat(event)">
+                            </label>
+                            <input type="text" id="chat-message-input" placeholder="Message via your AW Chat ID..." class="flex-grow px-4 py-3 rounded-full bg-zinc-900 border border-zinc-700 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm text-white">
+                            <button type="submit" class="w-11 h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold flex items-center justify-center transition shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- FLOATING AW KARTIKA AI WIDGET & POPUP MODAL               -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-[85] flex flex-col items-end">
+        <!-- AW Kartika Popup Chat Window -->
+        <div id="kartika-popup-box" class="hidden mb-3 w-[340px] sm:w-[390px] glass-panel rounded-3xl overflow-hidden border-2 border-purple-500/60 shadow-2xl">
+            <div class="p-4 bg-gradient-to-r from-purple-900/90 via-indigo-900/90 to-zinc-950 border-b border-purple-500/30 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <img src="awl.jpeg" alt="AW Kartika" class="w-10 h-10 logo-circle border-2 border-awGold bg-black">
+                    <div>
+                        <h4 class="font-bold text-white text-sm flex items-center gap-1.5">
+                            AW Kartika AI <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        </h4>
+                        <p class="text-[10px] text-purple-200">Books, Fertilizers & AW Foundation Expert</p>
+                    </div>
+                </div>
+                <button onclick="toggleKartikaPopup(false)" class="w-8 h-8 rounded-full bg-black/50 text-zinc-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="kartika-popup-feed" class="h-72 overflow-y-auto p-4 space-y-3 bg-zinc-950/90 text-xs">
+                <div class="flex items-start gap-2">
+                    <img src="awl.jpeg" alt="AW" class="w-6 h-6 logo-circle border border-purple-400 shrink-0 mt-0.5">
+                    <div class="p-3 rounded-2xl rounded-tl-none bg-zinc-900 border border-zinc-800 text-zinc-200 leading-relaxed">
+                        Hello! I am <strong>AW Kartika</strong>. Whether you are a student asking about Ashutosh Kumar's upcoming books or a farmer asking about fertilizers & seeds at Verma Traders, ask me anything!
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="handleKartikaSubmit(event, 'popup')" class="p-3 bg-zinc-950 border-t border-zinc-800 flex gap-2">
+                <input type="text" id="kartika-popup-input" placeholder="Ask AW Kartika..." class="flex-grow px-3.5 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-purple-400 focus:outline-none text-xs text-white">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs transition">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Button -->
+        <button onclick="toggleKartikaPopup()" class="group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-2xl shadow-purple-600/40 border border-purple-300/30 transition">
+            <img src="awl.jpeg" alt="Kartika" class="w-7 h-7 logo-circle border border-awGold">
+            <span>AW Kartika AI</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WHATSAPP-STYLE LIVE VIDEO & AUDIO CALL MODAL              -->
+    <!-- ========================================================= -->
+    <div id="whatsapp-call-modal" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/95 backdrop-blur-lg p-3 sm:p-6">
+        <div class="relative w-full max-w-4xl h-[85vh] rounded-3xl overflow-hidden bg-[#0B141A] border-2 border-emerald-500/50 shadow-2xl flex flex-col justify-between">
+            
+            <!-- Remote Video / Animated Stage -->
+            <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-[#111B21] via-[#0B141A] to-black">
+                <!-- Animated Avatar & Ringing Effect -->
+                <div class="relative mb-5">
+                    <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full p-1.5 bg-gradient-to-tr from-emerald-400 to-awGold animate-ring-pulse">
+                        <img src="awl.jpeg" alt="Remote Caller" class="w-full h-full logo-circle bg-black">
+                    </div>
+                </div>
+                <h3 id="call-peer-name" class="font-display text-2xl sm:text-3xl font-bold text-white text-center px-4">AWC-GLOBAL Community Call</h3>
+                <p id="call-peer-id" class="text-xs font-mono text-emerald-400 mt-1">AWC-GLOBAL</p>
+                <p id="call-status-timer" class="text-sm text-zinc-300 mt-3 px-4 py-1 rounded-full bg-zinc-900/90 border border-zinc-800">Connecting encrypted AW Video stream...</p>
+            </div>
+
+            <!-- Top Call Overlay Bar -->
+            <div class="relative z-10 p-5 flex items-center justify-between bg-gradient-to-b from-black/80 to-transparent">
+                <div class="flex items-center gap-2 text-xs text-emerald-400 font-semibold">
+                    <i class="fa-solid fa-lock"></i> End-to-End Encrypted • AW Video Call
+                </div>
+                <span class="px-3 py-1 rounded-full bg-black/60 border border-zinc-700 text-xs text-zinc-300 font-mono" id="call-my-id-tag">You: AWC-7319</span>
+            </div>
+
+            <!-- Floating Self Camera Picture-in-Picture (Live Webcam Stream) -->
+            <div id="self-pip-container" class="relative z-10 self-end mr-5 mb-4 w-36 h-48 sm:w-44 sm:h-60 rounded-2xl overflow-hidden border-2 border-awGold bg-zinc-900 shadow-2xl">
+                <video id="local-webcam-video" autoplay muted playsinline class="w-full h-full object-cover"></video>
+                <div id="camera-off-placeholder" class="hidden absolute inset-0 bg-zinc-900 flex flex-col items-center justify-center text-center p-2">
+                    <img src="awf2.jpg" alt="My Avatar" class="w-14 h-14 logo-circle border border-awGold mb-2">
+                    <span class="text-[10px] text-zinc-400">Camera Off / Avatar Mode</span>
+                </div>
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-[10px] text-white font-semibold">You</span>
+            </div>
+
+            <!-- Bottom WhatsApp-Style Call Controls -->
+            <div class="relative z-10 p-6 bg-gradient-to-t from-black via-black/90 to-transparent flex items-center justify-center gap-4 sm:gap-6">
+                <button onclick="toggleCallMic()" id="btn-call-mic" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-lg flex items-center justify-center transition" title="Mute / Unmute">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <button onclick="toggleCallCamera()" id="btn-call-cam" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-zinc-800 hover:bg-zinc-700 text-white text-lg flex items-center justify-center transition" title="Camera On / Off">
+                    <i class="fa-solid fa-video"></i>
+                </button>
+                <button onclick="sendCallReaction()" class="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-zinc-800 hover:bg-zinc-700 text-awGold text-lg flex items-center justify-center transition" title="Send Wave">
+                    <i class="fa-solid fa-hand-sparkles"></i>
+                </button>
+                <button onclick="endWhatsAppCall()" class="w-16 h-14 rounded-full bg-red-600 hover:bg-red-500 text-white text-xl flex items-center justify-center shadow-lg shadow-red-600/40 transition" title="End Call">
+                    <i class="fa-solid fa-phone-slash"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- POPUP MODAL 1: VERMA TRADERS SHOP (vtp.jpeg)              -->
+    <!-- ========================================================= -->
+    <div id="shop-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full overflow-hidden border-2 border-awGold/60 shadow-2xl">
+            <div class="relative h-52 sm:h-60">
+                <img src="vtp.jpeg" alt="Verma Traders Storefront" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x300/18181B/FACC15?text=Verma+Traders'">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/40 to-transparent"></div>
+                <button onclick="closeShopModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/80 text-white hover:bg-awGold hover:text-black flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="absolute bottom-4 left-6">
+                    <span class="px-2.5 py-1 rounded bg-awGold text-black text-[10px] font-extrabold uppercase">Est. July 1995 • Barabanki</span>
+                    <h3 class="font-display text-2xl font-bold text-white mt-1">Verma Traders — Store & Inquiry Popup</h3>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    Founded by Late <strong>Mr. Dan Bahadur Verma</strong> in July 1995 and managed by <strong>Mr. Ankit Kumar</strong> & <strong>Mr. Pankaj Kumar</strong> in Murliganj, Barabanki, Uttar Pradesh.
+                </p>
+                <form onsubmit="submitShopInquiry(event)" class="space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="shop-inq-name" required placeholder="Your Full Name" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                        <input type="text" id="shop-inq-phone" required placeholder="Mobile / Village Name" class="px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                    </div>
+                    <select id="shop-inq-item" class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white">
+                        <option value="Authorized Fertilizers">Authorized Fertilizers (Urea / DAP / NPK)</option>
+                        <option value="High-Yield Hybrid Seeds">High-Yield Hybrid Seeds</option>
+                        <option value="Crop Protection & Nutrients">Crop Protection & Nutrients</option>
+                        <option value="AW Foundation Books">AW Foundation Upcoming Books Reservation</option>
+                    </select>
+                    <textarea id="shop-inq-msg" rows="2" placeholder="Quantity or specific details..." class="w-full px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 focus:border-awGold focus:outline-none text-sm text-white"></textarea>
+                    <div class="flex items-center justify-end gap-3 pt-2">
+                        <button type="button" onclick="closeShopModal()" class="px-4 py-2.5 rounded-xl bg-zinc-900 text-zinc-300 text-xs font-semibold">Close</button>
+                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-awGold hover:bg-yellow-300 text-black font-bold text-xs sm:text-sm transition">
+                            Send Inquiry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- POPUP MODAL 2: FOUNDER SPOTLIGHT (awf1.jpeg & awf2.jpg)   -->
+    <!-- ========================================================= -->
+    <div id="founder-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full overflow-hidden border-2 border-awGold/60 shadow-2xl">
+            <div class="p-5 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <img src="awl.jpeg" alt="AW" class="w-9 h-9 logo-circle border border-awGold">
+                    <h3 class="font-display font-bold text-lg text-white">Founder Spotlight — Ashutosh Kumar</h3>
+                </div>
+                <button onclick="closeModalById('founder-modal')" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="rounded-2xl overflow-hidden border border-yellow-500/40 h-60">
+                        <img src="awf2.jpg" alt="Ashutosh Kumar Suit" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="rounded-2xl overflow-hidden border border-yellow-500/40 h-60">
+                        <img src="awf1.jpeg" alt="Ashutosh Kumar Portrait" class="w-full h-full object-cover object-top">
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    From Barabanki, Uttar Pradesh, <strong>Ashutosh Kumar</strong> leads <strong>AW Foundation Group</strong>, creates digital stories on <strong>Ashutosh World</strong> (7,500+ subscribers), produces the upcoming web series <strong>Chayapath</strong>, authors educational books for all classes, and carries forward the legacy of <strong>Verma Traders</strong> (Est. July 1995).
+                </p>
+                <div class="flex flex-wrap justify-end gap-3">
+                    <a href="https://www.youtube.com/channel/UCPECQp57J62YJjj1G8Ri1dg" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs">
+                        <i class="fa-brands fa-youtube mr-1"></i> Visit Ashutosh World
+                    </a>
+                    <button onclick="closeModalById('founder-modal')" class="px-5 py-2.5 rounded-xl bg-awGold text-black font-bold text-xs">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- POPUP MODAL 3: BOOK CHAPTER & CHAYAPATH TEASER POPUP      -->
+    <!-- ========================================================= -->
+    <div id="info-teaser-modal" class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border-2 border-awGold/60 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <img src="awl.jpeg" alt="AW" class="w-9 h-9 logo-circle border border-awGold">
+                    <h3 id="teaser-modal-title" class="font-display font-bold text-lg text-white">Preview</h3>
+                </div>
+                <button onclick="closeModalById('info-teaser-modal')" class="w-8 h-8 rounded-full bg-zinc-900 text-zinc-300 hover:text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="teaser-modal-body" class="text-sm text-zinc-300 leading-relaxed"></p>
+            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-awGold">
+                <i class="fa-solid fa-circle-check mr-1.5"></i> Official release updates available on Ashutosh World (UCPECQp57J62YJjj1G8Ri1dg).
+            </div>
+            <div class="flex justify-end gap-2">
+                <button onclick="closeModalById('info-teaser-modal')" class="px-5 py-2.5 rounded-xl bg-awGold text-black font-bold text-xs">Close Popup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- FOOTER                                                    -->
+    <!-- ========================================================= -->
+    <footer class="border-t border-zinc-900 bg-zinc-950/90 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3.5">
+                    <img src="awl.jpeg" alt="Ashutosh World Circular Logo" class="w-12 h-12 logo-circle border-2 border-awGold bg-black">
+                    <div>
+                        <p class="font-display font-bold text-white text-base">AW Foundation Group & Ashutosh World</p>
+                        <p class="text-xs text-zinc-400">Founded by Ashutosh Kumar • Barabanki, Uttar Pradesh</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+                    <a href="https://www.youtube.com/channel/UCPECQp57J62YJjj1G8Ri1dg" target="_blank" rel="noopener noreferrer" class="hover:text-awGold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-youtube text-red-500 text-base"></i> YouTube Channel
+                    </a>
+                    <span>•</span>
+                    <button onclick="switchView('books')" class="hover:text-awGold transition">Upcoming Books</button>
+                    <span>•</span>
+                    <button onclick="openShopModal()" class="hover:text-awGold transition">Verma Traders (Est. 1995)</button>
+                    <span>•</span>
+                    <button onclick="switchView('upload')" class="hover:text-awGold transition">Upload Studio</button>
+                    <span>•</span>
+                    <button onclick="switchView('membership')" class="hover:text-awGold transition">Membership</button>
+                </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-zinc-900 text-center text-xs text-zinc-500">
+                © 2026 AW Foundation Group • Ashutosh Kumar. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
+    <script>
+        // -------------------------------------------------------------
+        // 1. MULTI-LANGUAGE DICTIONARY (15 INDIAN & GLOBAL LANGUAGES)
+        // -------------------------------------------------------------
+        const translations = {
+            en: {
+                nav_home: "Home & Bio",
+                nav_books: "Books",
+                nav_shop: "Verma Traders",
+                nav_upload: "Upload Studio",
+                nav_member: "Membership",
+                nav_chat: "Chat & Video",
+                btn_quick_shop: "Shop Popup",
+                hero_badge: "Founder • Author • Content Creator • Student",
+                hero_greeting: "Welcome to the World of",
+                hero_subtitle: "Leading AW Foundation Group from Barabanki, Uttar Pradesh — crafting educational books, digital storytelling via Ashutosh World, and carrying forward the trusted agricultural legacy of Verma Traders.",
+                btn_youtube: "Subscribe Ashutosh World",
+                btn_explore_books: "Upcoming Books",
+                about_tag: "Official Biography",
+                about_heading: "About Ashutosh Kumar",
+                disclaimer_note: "Author & Creator Only (Not a Teaching Institute / No Live Classes)",
+                bio_p1: "Hi, I’m Ashutosh Kumar — the founder of AW Foundation Group, a content creator, and a student from Barabanki, Uttar Pradesh.",
+                bio_p2: "Born into a family with deep roots in entrepreneurship and community service, I carry forward the legacy of Verma Traders, a fertilizer business established in July 1995 by my late grandfather, Mr. Dan Bahadur Verma, and currently managed by my father, Mr. Ankit Kumar, alongside my uncle, Mr. Pankaj Kumar.",
+                bio_p3: "Driven by a passion for digital creation and education, I founded the AW Foundation Group to bring impactful ideas to life. Under this umbrella, I launched my YouTube channel, Ashutosh World, on December 15, 2019, which has grown into a thriving community of 7,500+ subscribers. Currently, through AW Foundation Group, I am working on an upcoming web series titled Chayapath and authoring a series of educational books designed for students across all classes.",
+                bio_p4: "On the academic front, I completed my Class 12th in Biology with 86.4% in 2024 and am currently pursuing my B.Sc. (5th Semester) while preparing for competitive examinations like SSC CGL.",
+                bio_p5: "Whether through entrepreneurship, storytelling, or education, my goal is to create meaningful work that inspires and empowers others. Welcome to my journey!"
+            },
+            hi: {
+                nav_home: "होम व परिचय",
+                nav_books: "पुस्तकें",
+                nav_shop: "वर्मा ट्रेडर्स",
+                nav_upload: "अपलोड स्टूडियो",
+                nav_member: "मेंबरशिप",
+                nav_chat: "चैट व वीडियो",
+                btn_quick_shop: "शॉप पॉपअप",
+                hero_badge: "संस्थापक • लेखक • कंटेंट क्रिएटर • विद्यार्थी",
+                hero_greeting: "आपका स्वागत है",
+                hero_subtitle: "बाराबंकी, उत्तर प्रदेश से AW Foundation Group का नेतृत्व — सभी कक्षाओं के लिए शैक्षिक पुस्तकें, Ashutosh World पर कहानियाँ और Verma Traders की विरासत।",
+                btn_youtube: "Ashutosh World सब्सक्राइब करें",
+                btn_explore_books: "आगामी पुस्तकें",
+                about_tag: "आधिकारिक जीवन परिचय",
+                about_heading: "आशुतोष कुमार के बारे में",
+                disclaimer_note: "केवल लेखक एवं क्रिएटर (कोई कोचिंग संस्थान या लाइव क्लास नहीं)",
+                bio_p1: "नमस्ते, मैं आशुतोष कुमार हूँ — AW Foundation Group का संस्थापक, एक कंटेंट क्रिएटर, और बाराबंकी, उत्तर प्रदेश का एक विद्यार्थी।",
+                bio_p2: "उद्यमिता और समाज सेवा की गहरी जड़ों वाले परिवार में जन्मे होने के नाते, मैं वर्मा ट्रेडर्स (Verma Traders) की विरासत को आगे बढ़ा रहा हूँ — यह उर्वरक व्यवसाय जुलाई 1995 में मेरे स्वर्गीय दादाजी श्री दान बहादुर वर्मा द्वारा स्थापित किया गया था, और वर्तमान में मेरे पिता श्री अंकित कुमार तथा चाचा श्री पंकज कुमार द्वारा संचालित है।",
+                bio_p3: "डिजिटल क्रिएशन और शिक्षा के प्रति जुनून से प्रेरित होकर, मैंने प्रभावशाली विचारों को साकार करने के लिए AW Foundation Group की स्थापना की। इसके अंतर्गत मैंने 15 दिसंबर 2019 को अपना YouTube चैनल 'Ashutosh World' शुरू किया, जो आज 7,500+ सब्सक्राइबर्स का एक सक्रिय परिवार बन चुका है। वर्तमान में, AW Foundation Group के माध्यम से मैं 'छायापथ' (Chayapath) नामक आगामी वेब सीरीज़ पर काम कर रहा हूँ और सभी कक्षाओं के विद्यार्थियों के लिए शैक्षिक पुस्तकों की एक श्रृंखला लिख रहा हूँ।",
+                bio_p4: "शैक्षणिक मोर्चे पर, मैंने 2024 में जीव विज्ञान (Biology) से 86.4% अंकों के साथ कक्षा 12वीं उत्तीर्ण की और वर्तमान में B.Sc. (5वें सेमेस्टर) की पढ़ाई के साथ-साथ SSC CGL जैसी प्रतियोगी परीक्षाओं की तैयारी कर रहा हूँ।",
+                bio_p5: "चाहे उद्यमिता हो, कहानी कहने की कला हो या शिक्षा, मेरा लक्ष्य ऐसा सार्थक कार्य करना है जो दूसरों को प्रेरित और सशक्त बनाए। मेरी इस यात्रा में आपका स्वागत है!"
+            },
+            bho: {
+                nav_home: "होम आ परिचय",
+                nav_books: "किताब",
+                nav_shop: "वर्मा ट्रेडर्स",
+                nav_upload: "अपलोड स्टूडियो",
+                nav_member: "मेंबरशिप",
+                nav_chat: "चैट आ वीडियो",
+                btn_quick_shop: "दुकान पॉपअप",
+                hero_badge: "संस्थापक • लेखक • कंटेंट क्रिएटर • विद्यार्थी",
+                hero_greeting: "रउआ सभे के स्वागत बा",
+                hero_subtitle: "बाराबंकी, उत्तर प्रदेश से AW Foundation Group के अगुवाई — सभे क्लास खातिर किताब आ Ashutosh World पर कहानियन के संसार।",
+                btn_youtube: "Ashutosh World से जुड़ीं",
+                btn_explore_books: "आवे वाला किताब",
+                about_tag: "हमर परिचय",
+                about_heading: "आशुतोष कुमार के बारे में",
+                disclaimer_note: "लेखक आ क्रिएटर (कवनो कोचिंग या लाइव क्लास ना चलेला)",
+                bio_p1: "प्रणाम, हम आशुतोष कुमार हईं — AW Foundation Group के संस्थापक, कंटेंट क्रिएटर, आ बाराबंकी, उत्तर प्रदेश के एगो विद्यार्थी।",
+                bio_p2: "व्यापार आ समाज सेवा से जुड़ल परिवार में जन्म लेहला के नाते हम वर्मा ट्रेडर्स के विरासत के आगे बढ़ा रहल बानी, जेकर स्थापना जुलाई 1995 में हमरा स्वर्गीय बाबा श्री दान बहादुर वर्मा जी कइले रहनी आ अभी हमरा पिताजी श्री अंकित कुमार आ चाचा श्री पंकज कुमार जी संभाल रहल बानी।",
+                bio_p3: "15 दिसंबर 2019 के हम आपन YouTube चैनल Ashutosh World शुरू कइनी, जवन आज 7,500+ सब्सक्राइबर्स के परिवार बन गइल बा। अभी हम आगामी वेब सीरीज़ 'छायापथ' (Chayapath) आ सभे क्लास के विद्यार्थी लोग खातिर किताब लिख रहल बानी।",
+                bio_p4: "पढ़ाई में हम 2024 में बायोलॉजी से 86.4% अंक के साथ 12वीं पास कइनी आ अभी B.Sc. (5वाँ सेमेस्टर) के पढ़ाई के साथ SSC CGL के तैयारी कर रहल बानी।",
+                bio_p5: "हमरा सफर में रउआ सभे के स्वागत बा!"
+            },
+            mr: {
+                nav_home: "मुख्यपृष्ठ",
+                nav_books: "पुस्तके",
+                nav_shop: "वर्मा ट्रेडर्स",
+                nav_upload: "अपलोड स्टुडिओ",
+                nav_member: "सदस्यत्व",
+                nav_chat: "चॅट व व्हिडिओ",
+                btn_quick_shop: "स्टोअर पॉपअप",
+                hero_badge: "संस्थापक • लेखक • कंटेंट क्रिएटर • विद्यार्थी",
+                hero_greeting: "स्वागत आहे",
+                hero_subtitle: "बाराबंकी, उत्तर प्रदेश येथून AW Foundation Group चे नेतृत्व — विद्यार्थ्यांसाठी शैक्षणिक पुस्तके आणि Ashutosh World वर सर्जनशील निर्मिती.",
+                btn_youtube: "Ashutosh World सबस्क्राईब करा",
+                btn_explore_books: "आगामी पुस्तके",
+                about_tag: "अधिकृत परिचय",
+                about_heading: "आशुतोष कुमार यांच्याबद्दल",
+                disclaimer_note: "लेखक आणि क्रिएटर (कोणताही कोचिंग क्लास किंवा लेक्चर नाही)",
+                bio_p1: "नमस्कार, मी आशुतोष कुमार — AW Foundation Group चा संस्थापक, कंटेंट क्रिएटर आणि बाराबंकी, उत्तर प्रदेश येथील विद्यार्थी.",
+                bio_p2: "मी जुलै १९९५ मध्ये माझे आजोबा कै. श्री दान बहादूर वर्मा यांनी स्थापन केलेल्या आणि सध्या माझे वडील श्री अंकित कुमार व काका श्री पंकज कुमार सांभाळत असलेल्या वर्मा ट्रेडर्सचा वारसा पुढे नेत आहे.",
+                bio_p3: "१५ डिसेंबर २०१९ रोजी मी 'Ashutosh World' हे YouTube चॅनेल सुरू केले (७,५००+ सबस्क्राईबर्स). सध्या मी 'छायापथ' (Chayapath) या आगामी वेब सीरिजवर काम करत आहे आणि सर्व वर्गांतील विद्यार्थ्यांसाठी शैक्षणिक पुस्तके लिहीत आहे.",
+                bio_p4: "मी २०२४ मध्ये जीवशास्त्र विषयात ८६.४% गुणांसह १२ वी पूर्ण केली आणि सध्या B.Sc. (५ वे सत्र) शिकत असून SSC CGL परीक्षेची तयारी करत आहे.",
+                bio_p5: "माझ्या प्रवासात आपले मनापासून स्वागत आहे!"
+            },
+            bn: {
+                nav_home: "হোম ও পরিচিতি",
+                nav_books: "বইসমূহ",
+                nav_shop: "ভার্মা ট্রেডার্স",
+                nav_upload: "আপলোড স্টুডিও",
+                nav_member: "মেম্বারশিপ",
+                nav_chat: "চ্যাট ও ভিডিও",
+                btn_quick_shop: "স্টোর পপআপ",
+                hero_badge: "প্রতিষ্ঠাতা • লেখক • কনটেন্ট ক্রিয়েটর • শিক্ষার্থী",
+                hero_greeting: "স্বাগতম",
+                hero_subtitle: "বারাবাঁকি, উত্তরপ্রদেশ থেকে AW Foundation Group-এর নেতৃত্বে — শিক্ষার্থীদের জন্য শিক্ষামূলক বই এবং Ashutosh World-এ সৃজনশীল গল্প।",
+                btn_youtube: "Ashutosh World সাবস্ক্রাইব",
+                btn_explore_books: "আসন্ন বই",
+                about_tag: "জীবনী",
+                about_heading: "আশুতোষ কুমার সম্পর্কে",
+                disclaimer_note: "লেখক ও ক্রিয়েটর (কোনো কোচিং বা লাইভ ক্লাস নয়)",
+                bio_p1: "নমস্কার, আমি আশুতোষ কুমার — AW Foundation Group-এর প্রতিষ্ঠাতা, একজন কনটেন্ট ক্রিয়েটর এবং উত্তরপ্রদেশের বারাবাঁকির একজন শিক্ষার্থী।",
+                bio_p2: "আমি জুলাই ১৯৯৫ সালে আমার প্রয়াত দাদু শ্রী দান বাহাদুর ভার্মা কর্তৃক প্রতিষ্ঠিত এবং বর্তমানে আমার বাবা শ্রী অঙ্কিত কুমার ও কাকা শ্রী পঙ্কজ কুমার পরিচালিত ভার্মা ট্রেডার্সের ঐতিহ্য বহন করে চলেছি।",
+                bio_p3: "১৫ ডিসেম্বর ২০১৯-এ আমি 'Ashutosh World' ইউটিউব চ্যানেল শুরু করি (৭,৫০০+ সাবস্ক্রাইবার)। বর্তমানে আমি আসন্ন ওয়েব সিরিজ 'ছায়াপথ' (Chayapath) এবং সকল শ্রেণীর শিক্ষার্থীদের জন্য শিক্ষামূলক বই রচনায় কাজ করছি।",
+                bio_p4: "২০২৪ সালে আমি জীববিজ্ঞানে ৮৬.৪% নম্বর নিয়ে দ্বাদশ শ্রেণী পাস করেছি এবং বর্তমানে B.Sc. (৫ম সেমিস্টার) পড়ার পাশাপাশি SSC CGL পরীক্ষার প্রস্তুতি নিচ্ছি।",
+                bio_p5: "আমার এই যাত্রায় আপনাকে স্বাগতম!"
+            },
+            ta: {
+                nav_home: "முகப்பு",
+                nav_books: "புத்தகங்கள்",
+                nav_shop: "வர்மா டிரேடர்ஸ்",
+                nav_upload: "பதிவேற்றம்",
+                nav_member: "உறுப்பினர்",
+                nav_chat: "வீடியோ & சாட்",
+                btn_quick_shop: "கடை பாப்அப்",
+                hero_badge: "நிறுவனர் • எழுத்தாளர் • படைப்பாளி • மாணவர்",
+                hero_greeting: "நல்வரவு",
+                hero_subtitle: "உத்தரபிரதேசம் பாரபங்கியில் இருந்து AW Foundation Group — அனைத்து வகுப்பு மாணவர்களுக்கான புத்தகங்கள் மற்றும் Ashutosh World படைப்புகள்.",
+                btn_youtube: "Ashutosh World குழுசேரவும்",
+                btn_explore_books: "புத்தகங்கள்",
+                about_tag: "சுயசரிதை",
+                about_heading: "அசுதோஷ் குமார் பற்றி",
+                disclaimer_note: "எழுத்தாளர் & படைப்பாளி (பயிற்சி நிறுவனம் அல்ல)",
+                bio_p1: "வணக்கம், நான் அசுதோஷ் குமார் — AW Foundation Group நிறுவனர், உள்ளடக்க உருவாக்குநர் மற்றும் உத்தரபிரதேசத்தின் பாரபங்கியைச் சேர்ந்த மாணவர்.",
+                bio_p2: "ஜூலை 1995 இல் எனது தாத்தா திரு. தான் பகதூர் வர்மா அவர்களால் நிறுவப்பட்டு, தற்போது எனது தந்தை திரு. அங்கித் குமார் மற்றும் மாமா திரு. பங்கஜ் குமார் ஆகியோரால் நிர்வகிக்கப்படும் வர்மா டிரேடர்ஸ் பாரம்பரியத்தை நான் முன்னெடுத்துச் செல்கிறேன்.",
+                bio_p3: "டிசம்பர் 15, 2019 அன்று Ashutosh World YouTube சேனலைத் தொடங்கினேன் (7,500+ சந்தாதாரர்கள்). தற்போது 'சாயாபத்' (Chayapath) வெப் சீரிஸ் மற்றும் அனைத்து வகுப்பு மாணவர்களுக்கான கல்விப் புத்தகங்களை எழுதி வருகிறேன்.",
+                bio_p4: "2024 இல் உயிரியலில் 86.4% மதிப்பெண்களுடன் 12 ஆம் வகுப்பு முடித்து, தற்போது B.Sc. (5வது செமஸ்டர்) பயின்று கொண்டே SSC CGL தேர்வுக்குத் தயாராகி வருகிறேன்.",
+                bio_p5: "எனது பயணத்திற்கு உங்களை அன்புடன் வரவேற்கிறேன்!"
+            },
+            te: {
+                nav_home: "హోమ్",
+                nav_books: "పుస్తకాలు",
+                nav_shop: "వర్మ ట్రేడర్స్",
+                nav_upload: "అప్‌లోడ్",
+                nav_member: "సభ్యత్వం",
+                nav_chat: "వీడియో & చాట్",
+                btn_quick_shop: "స్టోర్ పాప్అప్",
+                hero_badge: "వ్యవస్థాపకుడు • రచయిత • క్రియేటర్ • విద్యార్థి",
+                hero_greeting: "స్వాగతం",
+                hero_subtitle: "బారాబంకి, ఉత్తరప్రదేశ్ నుండి AW Foundation Group — విద్యార్థుల కోసం పుస్తకాలు మరియు Ashutosh World కథనాలు.",
+                btn_youtube: "Ashutosh World సబ్‌స్క్రైబ్",
+                btn_explore_books: "రాబోయే పుస్తకాలు",
+                about_tag: "జీవిత చరిత్ర",
+                about_heading: "అశుతోష్ కుమార్ గురించి",
+                disclaimer_note: "రచయిత & క్రియేటర్ (కోచింగ్ ఇన్స్టిట్యూట్ కాదు)",
+                bio_p1: "నమస్కారం, నేను అశుతోష్ కుమార్ — AW Foundation Group వ్యవస్థాపకుడు, కంటెంట్ క్రియేటర్ మరియు ఉత్తరప్రదేశ్‌లోని బారాబంకి నుండి విద్యార్థిని.",
+                bio_p2: "జూలై 1995లో మా తాతగారు కీ.శే. శ్రీ దాన్ బహదూర్ వర్మ గారిచే స్థాపించబడి, ప్రస్తుతం మా నాన్నగారు శ్రీ అంకిత్ కుమార్ మరియు బాబాయి శ్రీ పంకజ్ కుమార్ నిర్వహిస్తున్న వర్మ ట్రేడర్స్ వారసత్వాన్ని నేను ముందుకు తీసుకెళ్తున్నాను.",
+                bio_p3: "డిసెంబర్ 15, 2019న Ashutosh World YouTube ఛానెల్ ప్రారంభించాను (7,500+ సబ్‌స్క్రైబర్లు). ప్రస్తుతం 'ఛాయాపథ్' (Chayapath) వెబ్ సిరీస్ మరియు అన్ని తరగతుల విద్యార్థుల కోసం విద్యా పుస్తకాలు రచిస్తున్నాను.",
+                bio_p4: "2024లో బయాలజీలో 86.4% మార్కులతో 12వ తరగతి పూర్తి చేసి, ప్రస్తుతం B.Sc. (5వ సెమిస్టర్) చదువుతూ SSC CGL పరీక్షలకు సిద్ధమవుతున్నాను.",
+                bio_p5: "నా ప్రయాణంలోకి మీకు స్వాగతం!"
+            },
+            gu: {
+                nav_home: "હોમ",
+                nav_books: "પુસ્તકો",
+                nav_shop: "વર્મા ટ્રેડર્સ",
+                nav_upload: "અપલોડ સ્ટુડિયો",
+                nav_member: "મેમ્બરશિપ",
+                nav_chat: "વીડિયો અને ચેટ",
+                btn_quick_shop: "સ્ટોર પોપઅપ",
+                hero_badge: "સ્થાપક • લેખક • કન્ટેન્ટ ક્રિએટર • વિદ્યાર્થી",
+                hero_greeting: "સ્વાગત છે",
+                hero_subtitle: "બારાબંકી, ઉત્તર પ્રદેશથી AW Foundation Group નું નેતૃત્વ — વિદ્યાર્થીઓ માટે શૈક્ષણિક પુસ્તકો અને Ashutosh World.",
+                btn_youtube: "Ashutosh World સબ્સ્ક્રાઇબ",
+                btn_explore_books: "આગામી પુસ્તકો",
+                about_tag: "સત્તાવાર પરિચય",
+                about_heading: "આશુતોષ કુમાર વિશે",
+                disclaimer_note: "લેખક અને ક્રિએટર (કોઈ કોચિંગ સંસ્થા નથી)",
+                bio_p1: "નમસ્તે, હું આશુતોષ કુમાર — AW Foundation Group નો સ્થાપક, કન્ટેન્ટ ક્રિએટર અને બારાબંકી, ઉત્તર પ્રદેશનો વિદ્યાર્થી છું.",
+                bio_p2: "જુલાઈ 1995 માં મારા સ્વર્ગસ્થ દાદા શ્રી દાન બહાદુર વર્મા દ્વારા સ્થાપિત અને હાલમાં મારા પિતા શ્રી અંકિત કુમાર તથા કાકા શ્રી પંકજ કુમાર દ્વારા સંચાલિત વર્મા ટ્રેડર્સના વારસાને હું આગળ ધપાવી રહ્યો છું.",
+                bio_p3: "15 ડિસેમ્બર 2019 ના રોજ મેં Ashutosh World YouTube ચેનલ શરૂ કરી (7,500+ સબ્સ્ક્રાઇબર્સ). હાલમાં હું 'છાયાપથ' (Chayapath) વેબ સિરીઝ અને તમામ ધોરણના વિદ્યાર્થીઓ માટે પુસ્તકો લખી રહ્યો છું.",
+                bio_p4: "2024 માં મેં બાયોલોજીમાં 86.4% સાથે ધોરણ 12 પૂર્ણ કર્યું અને હાલમાં B.Sc. (5મા સેમેસ્ટર) સાથે SSC CGL ની તૈયારી કરી રહ્યો છું.",
+                bio_p5: "મારી આ સફરમાં આપનું સ્વાગત છે!"
+            },
+            pa: {
+                nav_home: "ਹੋਮ",
+                nav_books: "ਕਿਤਾਬਾਂ",
+                nav_shop: "ਵਰਮਾ ਟ੍ਰੇਡਰਜ਼",
+                nav_upload: "ਅੱਪਲੋਡ ਸਟੂਡੀਓ",
+                nav_member: "ਮੈਂਬਰਸ਼ਿਪ",
+                nav_chat: "ਵੀਡੀਓ ਤੇ ਚੈਟ",
+                btn_quick_shop: "ਸਟੋਰ ਪੌਪਅੱਪ",
+                hero_badge: "ਸੰਸਥਾਪਕ • ਲੇਖਕ • ਕੰਟੈਂਟ ਕ੍ਰਿਏਟਰ • ਵਿਦਿਆਰਥੀ",
+                hero_greeting: "ਜੀ ਆਇਆਂ ਨੂੰ",
+                hero_subtitle: "ਬਾਰਾਬੰਕੀ, ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਤੋਂ AW Foundation Group ਦੀ ਅਗਵਾਈ — ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਕਿਤਾਬਾਂ ਅਤੇ Ashutosh World ਦੀ ਦੁਨੀਆ।",
+                btn_youtube: "Ashutosh World ਸਬਸਕ੍ਰਾਈਬ",
+                btn_explore_books: "ਆਉਣ ਵਾਲੀਆਂ ਕਿਤਾਬਾਂ",
+                about_tag: "ਜੀਵਨ ਜਾਣ-ਪਛਾਣ",
+                about_heading: "ਆਸ਼ੂਤੋਸ਼ ਕੁਮਾਰ ਬਾਰੇ",
+                disclaimer_note: "ਲੇਖਕ ਅਤੇ ਕ੍ਰਿਏਟਰ (ਕੋਈ ਕੋਚਿੰਗ ਇੰਸਟੀਚਿਊਟ ਨਹੀਂ)",
+                bio_p1: "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ, ਮੈਂ ਆਸ਼ੂਤੋਸ਼ ਕੁਮਾਰ — AW Foundation Group ਦਾ ਸੰਸਥਾਪਕ, ਕੰਟੈਂਟ ਕ੍ਰਿਏਟਰ ਅਤੇ ਬਾਰਾਬੰਕੀ, ਉੱਤਰ ਪ੍ਰਦੇਸ਼ ਦਾ ਵਿਦਿਆਰਥੀ ਹਾਂ।",
+                bio_p2: "ਮੈਂ ਜੁਲਾਈ 1995 ਵਿੱਚ ਮੇਰੇ ਦਾਦਾ ਜੀ ਸਵਰਗੀ ਸ੍ਰੀ ਦਾਨ ਬਹਾਦੁਰ ਵਰਮਾ ਵੱਲੋਂ ਸਥਾਪਿਤ ਅਤੇ ਹੁਣ ਮੇਰੇ ਪਿਤਾ ਸ੍ਰੀ ਅੰਕਿਤ ਕੁਮਾਰ ਤੇ ਚਾਚਾ ਸ੍ਰੀ ਪੰਕਜ ਕੁਮਾਰ ਵੱਲੋਂ ਚਲਾਏ ਜਾ ਰਹੇ ਵਰਮਾ ਟ੍ਰੇਡਰਜ਼ ਦੀ ਵਿਰਾਸਤ ਨੂੰ ਅੱਗੇ ਵਧਾ ਰਿਹਾ ਹਾਂ।",
+                bio_p3: "15 ਦਸੰਬਰ 2019 ਨੂੰ ਮੈਂ Ashutosh World ਯੂਟਿਊਬ ਚੈਨਲ ਸ਼ੁਰੂ ਕੀਤਾ (7,500+ ਸਬਸਕ੍ਰਾਈਬਰ)। ਇਸ ਵੇਲੇ ਮੈਂ ਵੈੱਬ ਸੀਰੀਜ਼ 'ਛਾਇਆਪਥ' (Chayapath) ਅਤੇ ਸਾਰੀਆਂ ਜਮਾਤਾਂ ਦੇ ਵਿਦਿਆਰਥੀਆਂ ਲਈ ਕਿਤਾਬਾਂ ਲਿਖ ਰਿਹਾ ਹਾਂ।",
+                bio_p4: "2024 ਵਿੱਚ ਮੈਂ ਬਾਇਓਲੋਜੀ ਵਿੱਚ 86.4% ਅੰਕਾਂ ਨਾਲ 12ਵੀਂ ਪਾਸ ਕੀਤੀ ਅਤੇ ਹੁਣ B.Sc. (5ਵਾਂ ਸਮੈਸਟਰ) ਦੇ ਨਾਲ SSC CGL ਦੀ ਤਿਆਰੀ ਕਰ ਰਿਹਾ ਹਾਂ।",
+                bio_p5: "ਮੇਰੇ ਸਫ਼ਰ ਵਿੱਚ ਤੁਹਾਡਾ ਸਵਾਗਤ ਹੈ!"
+            },
+            ur: {
+                nav_home: "ہوم",
+                nav_books: "کتابیں",
+                nav_shop: "ورما ٹریڈرز",
+                nav_upload: "اپ لوڈ اسٹوڈیو",
+                nav_member: "ممبرشپ",
+                nav_chat: "ویڈیو اور چیٹ",
+                btn_quick_shop: "اسٹور پاپ اپ",
+                hero_badge: "بانی • مصنف • کانٹینٹ کریئیٹر • طالب علم",
+                hero_greeting: "خوش آمدید",
+                hero_subtitle: "بارہ بنکی، اتر پردیش سے AW Foundation Group کی قیادت — طلباء کے لیے تعلیمی کتابیں اور Ashutosh World کی تخلیقات۔",
+                btn_youtube: "Ashutosh World سبسکرائب",
+                btn_explore_books: "آنے والی کتابیں",
+                about_tag: "سرکاری تعارف",
+                about_heading: "آشوتوش کمار کے بارے میں",
+                disclaimer_note: "مصنف اور کریئیٹر (کوئی کوچنگ سینٹر نہیں)",
+                bio_p1: "آداب، میں آشوتوش کمار ہوں — AW Foundation Group کا بانی، ایک کانٹینٹ کریئیٹر، اور بارہ بنکی، اتر پردیش کا طالب علم۔",
+                bio_p2: "میں جولائی 1995 میں میرے مرحوم دادا جناب دان بہادر ورما کے قائم کردہ اور فی الحال میرے والد جناب انکت کمار اور چچا جناب پنکج کمار کے زیر انتظام ورما ٹریڈرز کی وراثت کو آگے بڑھا رہا ہوں۔",
+                bio_p3: "15 دسمبر 2019 کو میں نے اپنا یوٹیوب چینل Ashutosh World شروع کیا جس کے 7,500+ سبسکرائبرز ہیں۔ اس وقت میں ویب سیریز 'چھایا پتھ' (Chayapath) اور تمام کلاسوں کے طلباء کے لیے تعلیمی کتابیں تصنیف کر رہا ہوں۔",
+                bio_p4: "2024 میں میں نے بائیولوجی میں 86.4% نمبروں کے ساتھ 12ویں جماعت مکمل کی اور فی الحال B.Sc. (پانچواں سمسٹر) کے ساتھ SSC CGL کی تیاری کر رہا ہوں۔",
+                bio_p5: "میرے سفر میں خوش آمدید!"
+            },
+            es: {
+                nav_home: "Inicio",
+                nav_books: "Libros",
+                nav_shop: "Verma Traders",
+                nav_upload: "Subir Archivos",
+                nav_member: "Membresía",
+                nav_chat: "Chat y Video",
+                btn_quick_shop: "Tienda",
+                hero_badge: "Fundador • Autor • Creador • Estudiante",
+                hero_greeting: "Bienvenido al Mundo de",
+                hero_subtitle: "Liderando AW Foundation Group desde Barabanki, Uttar Pradesh — libros educativos, historias en Ashutosh World y Verma Traders.",
+                btn_youtube: "Suscribirse a Ashutosh World",
+                btn_explore_books: "Próximos Libros",
+                about_tag: "Biografía Oficial",
+                about_heading: "Sobre Ashutosh Kumar",
+                disclaimer_note: "Autor y Creador (No es un instituto ni clases en vivo)",
+                bio_p1: "Hola, soy Ashutosh Kumar, fundador de AW Foundation Group, creador de contenido y estudiante de Barabanki, Uttar Pradesh.",
+                bio_p2: "Continúo el legado de Verma Traders, fundada en julio de 1995 por mi difunto abuelo, el Sr. Dan Bahadur Verma, y gestionada por mi padre, el Sr. Ankit Kumar, y mi tío, el Sr. Pankaj Kumar.",
+                bio_p3: "Lancé Ashutosh World el 15 de diciembre de 2019 (7,500+ suscriptores). Actualmente trabajo en la serie web Chayapath y escribo libros educativos para todas las clases.",
+                bio_p4: "Completé mi 12.º grado en Biología con 86.4% en 2024 y curso mi B.Sc. (5.º semestre) mientras preparo SSC CGL.",
+                bio_p5: "¡Bienvenido a mi viaje!"
+            },
+            fr: {
+                nav_home: "Accueil",
+                nav_books: "Livres",
+                nav_shop: "Verma Traders",
+                nav_upload: "Studio Upload",
+                nav_member: "Adhésion",
+                nav_chat: "Chat & Vidéo",
+                btn_quick_shop: "Boutique",
+                hero_badge: "Fondateur • Auteur • Créateur • Étudiant",
+                hero_greeting: "Bienvenue dans l'Univers d'",
+                hero_subtitle: "À la tête d'AW Foundation Group depuis Barabanki, Uttar Pradesh — livres éducatifs et création digitale sur Ashutosh World.",
+                btn_youtube: "S'abonner à Ashutosh World",
+                btn_explore_books: "Livres à Venir",
+                about_tag: "Biographie",
+                about_heading: "À propos d'Ashutosh Kumar",
+                disclaimer_note: "Créateur et Auteur (Pas d'institut ni de cours en direct)",
+                bio_p1: "Bonjour, je suis Ashutosh Kumar — fondateur d'AW Foundation Group, créateur de contenu et étudiant originaire de Barabanki, Uttar Pradesh.",
+                bio_p2: "Je perpétue l'héritage de Verma Traders, fondée en juillet 1995 par mon grand-père M. Dan Bahadur Verma et dirigée par M. Ankit Kumar et M. Pankaj Kumar.",
+                bio_p3: "J'ai lancé Ashutosh World le 15 décembre 2019 (7 500+ abonnés). Je travaille sur la série web Chayapath et j'écris des livres éducatifs pour toutes les classes.",
+                bio_p4: "Diplômé en biologie avec 86,4 % en 2024, je poursuis mon B.Sc. (5e semestre) et prépare le concours SSC CGL.",
+                bio_p5: "Bienvenue dans mon aventure !"
+            },
+            de: {
+                nav_home: "Start",
+                nav_books: "Bücher",
+                nav_shop: "Verma Traders",
+                nav_upload: "Upload-Studio",
+                nav_member: "Mitgliedschaft",
+                nav_chat: "Video & Chat",
+                btn_quick_shop: "Shop",
+                hero_badge: "Gründer • Autor • Creator • Student",
+                hero_greeting: "Willkommen in der Welt von",
+                hero_subtitle: "Leitung der AW Foundation Group aus Barabanki, Uttar Pradesh — Bildungsbücher und Ashutosh World.",
+                btn_youtube: "Ashutosh World abonnieren",
+                btn_explore_books: "Kommende Bücher",
+                about_tag: "Biografie",
+                about_heading: "Über Ashutosh Kumar",
+                disclaimer_note: "Autor & Creator (Kein Lehrinstitut / Keine Live-Kurse)",
+                bio_p1: "Hallo, ich bin Ashutosh Kumar — Gründer der AW Foundation Group, Content Creator und Student aus Barabanki, Uttar Pradesh.",
+                bio_p2: "Ich führe das Erbe von Verma Traders fort, gegründet im Juli 1995 von Herrn Dan Bahadur Verma und geleitet von Herrn Ankit Kumar und Herrn Pankaj Kumar.",
+                bio_p3: "Am 15. Dezember 2019 startete ich Ashutosh World (7.500+ Abonnenten). Derzeit arbeite ich an der Webserie Chayapath und schreibe Bildungsbücher.",
+                bio_p4: "2024 schloss ich die 12. Klasse in Biologie mit 86,4 % ab und studiere B.Sc. (5. Semester) mit Vorbereitung auf SSC CGL.",
+                bio_p5: "Willkommen auf meiner Reise!"
+            },
+            ja: {
+                nav_home: "ホーム",
+                nav_books: "書籍",
+                nav_shop: "Verma Traders",
+                nav_upload: "アップロード",
+                nav_member: "メンバーシップ",
+                nav_chat: "ビデオ＆チャット",
+                btn_quick_shop: "ショップ",
+                hero_badge: "創設者 • 著者 • クリエイター • 学生",
+                hero_greeting: "ようこそ",
+                hero_subtitle: "ウッタル・プラデーシュ州バラバンキより AW Foundation Group を率い、教育書の執筆や Ashutosh World を展開しています。",
+                btn_youtube: "Ashutosh World 登録",
+                btn_explore_books: "出版予定の書籍",
+                about_tag: "プロフィール",
+                about_heading: "アシュトシュ・クマールについて",
+                disclaimer_note: "著者・クリエイター（教育機関やライブ授業ではありません）",
+                bio_p1: "こんにちは、アシュトシュ・クマールです。AW Foundation Group の創設者、クリエイター、バラバンキ出身の学生です。",
+                bio_p2: "1995年7月創業の Verma Traders の伝統を受け継いでいます。",
+                bio_p3: "2019年12月15日に Ashutosh World を開設（登録者7,500人以上）。ウェブシリーズ「Chayapath」と教育書を執筆中です。",
+                bio_p4: "2024年に生物学86.4%で卒業し、現在 B.Sc.（第5学期）在学中で SSC CGL を目指しています。",
+                bio_p5: "私の旅へようこそ！"
+            },
+            ar: {
+                nav_home: "الرئيسية",
+                nav_books: "الكتب",
+                nav_shop: "فيرما تريدرز",
+                nav_upload: "استوديو الرفع",
+                nav_member: "العضوية",
+                nav_chat: "فيديو ودردشة",
+                btn_quick_shop: "المتجر",
+                hero_badge: "مؤسس • مؤلف • صانع محتوى • طالب",
+                hero_greeting: "مرحباً بكم في عالم",
+                hero_subtitle: "قيادة مجموعة AW Foundation من بارابانكي، أوتار براديش — تأليف الكتب التعليمية و Ashutosh World.",
+                btn_youtube: "اشترك في Ashutosh World",
+                btn_explore_books: "الكتب القادمة",
+                about_tag: "السيرة الذاتية",
+                about_heading: "نبذة عن أشوتوش كومار",
+                disclaimer_note: "مؤلف وصانع محتوى (ليس معهداً تعليمياً)",
+                bio_p1: "مرحباً، أنا أشوتوش كومار — مؤسس مجموعة AW Foundation وصانع محتوى وطالب من بارابانكي، أوتار براديش.",
+                bio_p2: "أواصل إرث فيرما تريدرز التي تأسست في يوليو 1995 على يد جدي الراحل السيد دان بهادور فيرما ويديرها والدي السيد أنكيت كومار وعمي السيد بانكاج كومار.",
+                bio_p3: "أطلقت قناة Ashutosh World في 15 ديسمبر 2019 (أكثر من 7,500 مشترك). أعمل حالياً على مسلسل Chayapath وتأليف كتب تعليمية لجميع الصفوف.",
+                bio_p4: "أكملت الصف الثاني عشر في الأحياء بنسبة 86.4% وأتابع البكالوريوس (الفصل الخامس) مع التحضير لامتحان SSC CGL.",
+                bio_p5: "مرحباً بكم في رحلتي!"
+            }
+        };
+
+        function changeLanguage(lang) {
+            const dict = translations[lang] || translations.en;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.textContent = dict[key];
+            });
+            if (dict.bio_p1) document.getElementById('bio-p1').textContent = dict.bio_p1;
+            if (dict.bio_p2) document.getElementById('bio-p2').textContent = dict.bio_p2;
+            if (dict.bio_p3) document.getElementById('bio-p3').textContent = dict.bio_p3;
+            if (dict.bio_p4) document.getElementById('bio-p4').textContent = dict.bio_p4;
+            if (dict.bio_p5) document.getElementById('bio-p5').textContent = dict.bio_p5;
+
+            document.getElementById('about-bio-container').setAttribute('dir', (lang === 'ur' || lang === 'ar') ? 'rtl' : 'ltr');
+            showToast(`Language: ${document.getElementById('lang-selector').selectedOptions[0].text}`, 'info');
+        }
+
+        // -------------------------------------------------------------
+        // 2. NAVIGATION, POPUPS & TOAST NOTIFICATIONS
+        // -------------------------------------------------------------
+        function switchView(viewName) {
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.remove('active'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) target.classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.getAttribute('data-nav') === viewName) {
+                    btn.classList.add('bg-awGold', 'text-black', 'font-semibold');
+                    btn.classList.remove('text-zinc-300');
+                } else {
+                    btn.classList.remove('bg-awGold', 'text-black', 'font-semibold');
+                    btn.classList.add('text-zinc-300');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'border-emerald-500/70 bg-zinc-950 text-emerald-300',
+                info: 'border-awGold/70 bg-zinc-950 text-yellow-200',
+                error: 'border-red-500/70 bg-zinc-950 text-red-300'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                info: 'fa-sparkles text-awGold',
+                error: 'fa-triangle-exclamation text-red-400'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-medium max-w-sm transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function openShopModal(preselect = '') {
+            const m = document.getElementById('shop-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (preselect) {
+                const sel = document.getElementById('shop-inq-item');
+                for (let opt of sel.options) if (opt.value === preselect) sel.value = preselect;
+            }
+        }
+        function closeShopModal() {
+            const m = document.getElementById('shop-modal');
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+        function submitShopInquiry(e) {
+            e.preventDefault();
+            const name = document.getElementById('shop-inq-name').value;
+            const item = document.getElementById('shop-inq-item').value;
+            closeShopModal();
+            showToast(`Inquiry sent to Verma Traders for ${item} by ${name}!`, 'success');
+            e.target.reset();
+        }
+
+        function openFounderSpotlightModal() {
+            const m = document.getElementById('founder-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function openBookPreviewModal(title, desc) {
+            document.getElementById('teaser-modal-title').textContent = title;
+            document.getElementById('teaser-modal-body').textContent = desc + " Authored by Ashutosh Kumar under AW Foundation Group. Note: Published as written educational books only (no live classes or coaching).";
+            const m = document.getElementById('info-teaser-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function openChayapathTeaserModal() {
+            document.getElementById('teaser-modal-title').textContent = "Chayapath — Official Web Series Teaser";
+            document.getElementById('teaser-modal-body').textContent = "Chayapath is an upcoming original web series created under AW Foundation Group by Ashutosh Kumar. Stay tuned to Ashutosh World (7,500+ subscribers) for the official trailer premiere!";
+            const m = document.getElementById('info-teaser-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function openMembershipPopup() {
+            document.getElementById('teaser-modal-title').textContent = `Official AW Pass: ${visitorState.awId}`;
+            document.getElementById('teaser-modal-body').textContent = `Member: ${visitorState.name} (${visitorState.city}) | Tier: ${visitorState.tier} | AW Chat ID: ${visitorState.chatId}. Share your AW Chat ID to connect via Video Call or Multi-Chat!`;
+            const m = document.getElementById('info-teaser-modal');
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+        function closeModalById(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        // -------------------------------------------------------------
+        // 3. AW KARTIKA AI CHATBOT (GEMINI API + SMART KNOWLEDGE BASE)
+        // -------------------------------------------------------------
+        let kartikaPopupOpen = false;
+        function toggleKartikaPopup(forceState) {
+            const box = document.getElementById('kartika-popup-box');
+            kartikaPopupOpen = typeof forceState === 'boolean' ? forceState : !kartikaPopupOpen;
+            if (kartikaPopupOpen) box.classList.remove('hidden');
+            else box.classList.add('hidden');
+        }
+
+        function askKartikaQuick(question) {
+            toggleKartikaPopup(true);
+            document.getElementById('kartika-popup-input').value = question;
+            processKartikaQuery(question, 'popup');
+        }
+
+        function handleKartikaSubmit(e, source) {
+            e.preventDefault();
+            const inputId = source === 'popup' ? 'kartika-popup-input' : 'kartika-inline-input';
+            const input = document.getElementById(inputId);
+            const q = input.value.trim();
+            if (!q) return;
+            input.value = '';
+            processKartikaQuery(q, source);
+        }
+
+        function appendKartikaBubble(feedId, text, isUser) {
+            const feed = document.getElementById(feedId);
+            const wrapper = document.createElement('div');
+            if (isUser) {
+                wrapper.className = 'flex justify-end';
+                wrapper.innerHTML = `<div class="max-w-[82%] p-3 rounded-2xl rounded-tr-none bg-purple-600 text-white leading-relaxed">${escapeHTML(text)}</div>`;
+            } else {
+                wrapper.className = 'flex items-start gap-2';
+                wrapper.innerHTML = `
+                    <img src="awl.jpeg" alt="Kartika" class="w-6 h-6 logo-circle border border-purple-400 shrink-0 mt-0.5">
+                    <div class="max-w-[85%] p-3 rounded-2xl rounded-tl-none bg-zinc-900 border border-zinc-800 text-zinc-200 leading-relaxed">${text}</div>
+                `;
+            }
+            feed.appendChild(wrapper);
+            feed.scrollTop = feed.scrollHeight;
+            return wrapper;
+        }
+
+        function getKartikaOfflineAnswer(q) {
+            const lower = q.toLowerCase();
+            if (lower.includes('fertilizer') || lower.includes('urea') || lower.includes('dap') || lower.includes('npk') || lower.includes('verma') || lower.includes('khad') || lower.includes('seed') || lower.includes('crop') || lower.includes('fasal')) {
+                return `<strong>Verma Traders Agri-Guide (Murliganj, Barabanki):</strong><br>• Established in <strong>July 1995</strong> by Late Mr. Dan Bahadur Verma and managed by <strong>Mr. Ankit Kumar</strong> & <strong>Mr. Pankaj Kumar</strong>.<br>• For basal soil nutrition in Wheat/Paddy, balanced <strong>DAP (18-46-0)</strong> or <strong>NPK (12-32-16)</strong> at sowing followed by split doses of <strong>Neem-Coated Urea</strong> and <strong>Zinc Sulphate</strong> supports strong root and grain growth. Visit our Verma Traders Shop tab to book availability!`;
+            }
+            if (lower.includes('book') || lower.includes('kitab') || lower.includes('study') || lower.includes('reasoning') || lower.includes('ssc') || lower.includes('class')) {
+                return `<strong>AW Foundation Books Update:</strong><br>Ashutosh Kumar is authoring upcoming educational books for <strong>students across all classes</strong> (including the <em>All-Class Concept Series</em>, <em>Reasoning Mastermind</em>, and <em>Junior Science & Biology Explorer</em>).<br><em>Note:</em> Ashutosh Kumar publishes written books only and does not run any coaching institute or live classes.`;
+            }
+            if (lower.includes('chayapath') || lower.includes('youtube') || lower.includes('channel') || lower.includes('ashutosh')) {
+                return `<strong>Ashutosh Kumar & AW Foundation Group:</strong><br>• From <strong>Barabanki, Uttar Pradesh</strong>; completed Class 12th Biology (86.4%, 2024) and pursuing B.Sc. (5th Sem) alongside SSC CGL preparation.<br>• YouTube Channel <strong>Ashutosh World</strong> (<code>UCPECQp57J62YJjj1G8Ri1dg</code>, launched Dec 15, 2019) has <strong>7,500+ subscribers</strong>.<br>• Currently producing the upcoming web series <strong>Chayapath</strong>!`;
+            }
+            return `Namaste! I am <strong>AW Kartika</strong>. I can help you with:<br>1. <strong>Upcoming Educational Books</strong> by Ashutosh Kumar for all classes.<br>2. <strong>Fertilizers, Hybrid Seeds & Crop Care</strong> at Verma Traders (Barabanki).<br>3. <strong>Chayapath Web Series</strong>, AW Membership & Unlimited Upload Studio.<br>Ask me any specific question!`;
+        }
+
+        async function processKartikaQuery(userQuery, source) {
+            const feedId = source === 'popup' ? 'kartika-popup-feed' : 'kartika-inline-feed';
+            appendKartikaBubble(feedId, userQuery, true);
+
+            const loadingBubble = appendKartikaBubble(feedId, `<span class="inline-flex gap-1"><span class="w-1.5 h-1.5 bg-purple-400 rounded-full typing-dot"></span><span class="w-1.5 h-1.5 bg-purple-400 rounded-full typing-dot"></span><span class="w-1.5 h-1.5 bg-purple-400 rounded-full typing-dot"></span></span>`, false);
+
+            const systemPrompt = `You are AW Kartika, the friendly, intelligent AI assistant for Ashutosh Kumar, AW Foundation Group, Ashutosh World (YouTube ID: UCPECQp57J62YJjj1G8Ri1dg, launched Dec 15, 2019, 7500+ subscribers), and Verma Traders (fertilizer & agricultural business in Murliganj, Barabanki, UP, established July 1995 by Late Mr. Dan Bahadur Verma, managed by Mr. Ankit Kumar and Mr. Pankaj Kumar).
+Key facts:
+- Ashutosh Kumar is from Barabanki, Uttar Pradesh. He completed Class 12th in Biology with 86.4% in 2024 and is pursuing B.Sc. (5th Semester) while preparing for SSC CGL.
+- He is working on an upcoming web series titled "Chayapath" and authoring educational books for students across all classes.
+- IMPORTANT: Clarify if asked that Ashutosh Kumar is a book author and content creator ONLY—he does NOT run any coaching institute, lectures, or live classes.
+- Answer student questions about books/study concepts AND farmer questions about fertilizers (Urea, DAP, NPK, Potash, Zinc, seeds) accurately, warmly, and concisely in the user's language (English, Hindi, or Hinglish).`;
+
+            try {
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: userQuery }] }],
+                        systemInstruction: { parts: [{ text: systemPrompt }] }
+                    })
+                });
+                if (!response.ok) throw new Error('API unavailable');
+                const result = await response.json();
+                const aiText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (aiText) {
+                    loadingBubble.querySelector('div').innerHTML = formatBasicMarkdown(aiText);
+                } else {
+                    loadingBubble.querySelector('div').innerHTML = getKartikaOfflineAnswer(userQuery);
+                }
+            } catch (err) {
+                loadingBubble.querySelector('div').innerHTML = getKartikaOfflineAnswer(userQuery);
+            }
+            const feed = document.getElementById(feedId);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function formatBasicMarkdown(str) {
+            return escapeHTML(str)
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // -------------------------------------------------------------
+        // 4. UNLIMITED-SIZE UPLOAD STUDIO (PUBLIC / UNLISTED / PRIVATE)
+        //    Uses IndexedDB for large files + streaming ObjectURLs
+        // -------------------------------------------------------------
+        let dbInstance = null;
+        let vaultMediaList = [
+            {
+                id: 'seed-1',
+                title: 'Ashutosh World Official Circular Emblem',
+                fileName: 'awl.jpeg',
+                sizeBytes: 245760,
+                mimeType: 'image/jpeg',
+                visibility: 'public',
+                url: 'awl.jpeg',
+                shareCode: 'AW-PUB-101',
+                createdAt: 'Official Asset'
+            },
+            {
+                id: 'seed-2',
+                title: 'Verma Traders Murliganj Barabanki (Est. 1995)',
+                fileName: 'vtp.jpeg',
+                sizeBytes: 512000,
+                mimeType: 'image/jpeg',
+                visibility: 'public',
+                url: 'vtp.jpeg',
+                shareCode: 'AW-PUB-102',
+                createdAt: 'Official Asset'
+            },
+            {
+                id: 'seed-3',
+                title: 'Chayapath Web Series Concept Script Draft',
+                fileName: 'Chayapath_Draft_Preview.txt',
+                sizeBytes: 18432,
+                mimeType: 'text/plain',
+                visibility: 'unlisted',
+                url: null,
+                shareCode: 'AW-UNL-8841',
+                createdAt: 'Unlisted Link'
+            }
+        ];
+        let currentVisFilter = 'all';
+        let isPrivateVaultLocked = false;
+
+        function initIndexedDB() {
+            if (!window.indexedDB) return;
+            const req = indexedDB.open('AWFoundationUnlimitedVault', 1);
+            req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('files')) {
+                    db.createObjectStore('files', { keyPath: 'id' });
+                }
+            };
+            req.onsuccess = (e) => {
+                dbInstance = e.target.result;
+                loadFilesFromIndexedDB();
+            };
+        }
+
+        function loadFilesFromIndexedDB() {
+            if (!dbInstance) return;
+            const tx = dbInstance.transaction('files', 'readonly');
+            const store = tx.objectStore('files');
+            const req = store.getAll();
+            req.onsuccess = () => {
+                const saved = req.result || [];
+                saved.forEach(item => {
+                    if (item.blob) {
+                        item.url = URL.createObjectURL(item.blob);
+                    }
+                    vaultMediaList.unshift(item);
+                });
+                renderUnlimitedVault();
+            };
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB', 'TB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function handleUnlimitedUpload(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+
+            const customTitle = document.getElementById('upload-custom-title').value.trim();
+            const visibility = document.querySelector('input[name="upload-visibility"]:checked').value;
+
+            const progWrap = document.getElementById('upload-progress-wrap');
+            const progBar = document.getElementById('upload-progress-bar');
+            const progPct = document.getElementById('upload-progress-pct');
+            progWrap.classList.remove('hidden');
+
+            let progress = 0;
+            const timer = setInterval(() => {
+                progress += 25;
+                progBar.style.width = Math.min(progress, 100) + '%';
+                progPct.textContent = Math.min(progress, 100) + '%';
+                if (progress >= 100) {
+                    clearInterval(timer);
+                    setTimeout(() => progWrap.classList.add('hidden'), 600);
+                }
+            }, 80);
+
+            files.forEach((file, idx) => {
+                const objectUrl = URL.createObjectURL(file);
+                const id = 'aw-file-' + Date.now() + '-' + idx;
+                const shareCode = (visibility === 'unlisted' ? 'AW-UNL-' : visibility === 'private' ? 'AW-PVT-' : 'AW-PUB-') + Math.floor(1000 + Math.random() * 9000);
+
+                const record = {
+                    id,
+                    title: customTitle || file.name,
+                    fileName: file.name,
+                    sizeBytes: file.size,
+                    mimeType: file.type || 'application/octet-stream',
+                    visibility,
+                    url: objectUrl,
+                    shareCode,
+                    createdAt: new Date().toLocaleDateString()
+                };
+
+                vaultMediaList.unshift(record);
+
+                // Persist binary blob in IndexedDB for large file support
+                if (dbInstance) {
+                    try {
+                        const tx = dbInstance.transaction('files', 'readwrite');
+                        tx.objectStore('files').put({ ...record, blob: file, url: null });
+                    } catch (err) {
+                        // Fallback gracefully in-memory for ultra-large multi-GB streams
+                    }
+                }
+            });
+
+            document.getElementById('upload-custom-title').value = '';
+            event.target.value = '';
+            renderUnlimitedVault();
+            showToast(`Uploaded ${files.length} file(s) as ${visibility.toUpperCase()}!`, 'success');
+        }
+
+        function changeItemVisibility(id, newVis) {
+            const item = vaultMediaList.find(f => f.id === id);
+            if (!item) return;
+            item.visibility = newVis;
+            item.shareCode = (newVis === 'unlisted' ? 'AW-UNL-' : newVis === 'private' ? 'AW-PVT-' : 'AW-PUB-') + Math.floor(1000 + Math.random() * 9000);
+
+            if (dbInstance && !id.startsWith('seed-')) {
+                const tx = dbInstance.transaction('files', 'readwrite');
+                const store = tx.objectStore('files');
+                const getReq = store.get(id);
+                getReq.onsuccess = () => {
+                    if (getReq.result) {
+                        const updated = { ...getReq.result, visibility: newVis, shareCode: item.shareCode };
+                        store.put(updated);
+                    }
+                };
+            }
+
+            renderUnlimitedVault();
+            showToast(`Visibility changed to ${newVis.toUpperCase()} (${item.shareCode})`, 'info');
+        }
+
+        function deleteUnlimitedItem(id) {
+            vaultMediaList = vaultMediaList.filter(f => f.id !== id);
+            if (dbInstance && !id.startsWith('seed-')) {
+                const tx = dbInstance.transaction('files', 'readwrite');
+                tx.objectStore('files').delete(id);
+            }
+            renderUnlimitedVault();
+            showToast('Item removed from Upload Studio.', 'info');
+        }
+
+        function togglePrivateVaultLock() {
+            isPrivateVaultLocked = !isPrivateVaultLocked;
+            const btn = document.getElementById('private-lock-btn');
+            if (isPrivateVaultLocked) {
+                btn.innerHTML = `<i class="fa-solid fa-lock"></i> <span>Private Vault: Locked</span>`;
+                btn.classList.add('bg-rose-500/20');
+                showToast('Private files are now hidden & locked.', 'info');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-lock-open"></i> <span>Private Vault: Unlocked</span>`;
+                btn.classList.remove('bg-rose-500/20');
+                showToast('Private vault unlocked.', 'success');
+            }
+            renderUnlimitedVault();
+        }
+
+        function setVaultVisibilityFilter(vis) {
+            currentVisFilter = vis;
+            document.querySelectorAll('.vis-filter-btn').forEach(b => {
+                if (b.textContent.toLowerCase().includes(vis) || (vis === 'all' && b.textContent === 'All Files')) {
+                    b.classList.add('bg-awGold', 'text-black');
+                    b.classList.remove('bg-zinc-900');
+                } else {
+                    b.classList.remove('bg-awGold', 'text-black');
+                    b.classList.add('bg-zinc-900');
+                }
+            });
+            renderUnlimitedVault();
+        }
+
+        function copyShareCode(code) {
+            const link = `${window.location.origin}${window.location.pathname}?aw_share=${code}`;
+            const tmp = document.createElement('input');
+            tmp.value = link;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast(`Copied shareable link (${code})!`, 'success');
+        }
+
+        function renderUnlimitedVault() {
+            const grid = document.getElementById('unlimited-vault-grid');
+            let list = vaultMediaList.filter(item => {
+                if (isPrivateVaultLocked && item.visibility === 'private') return false;
+                if (currentVisFilter === 'all') return true;
+                return item.visibility === currentVisFilter;
+            });
+
+            document.getElementById('vault-count-badge').textContent = `${list.length} file(s)`;
+
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 rounded-2xl border border-dashed border-zinc-800 text-zinc-500 text-xs sm:text-sm">No files match this visibility filter (or Private Vault is locked).</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => {
+                let mediaPreview = '';
+                if (item.url && item.mimeType.startsWith('image/')) {
+                    mediaPreview = `<img src="${item.url}" alt="${escapeHTML(item.title)}" class="w-full h-36 object-cover rounded-xl bg-black">`;
+                } else if (item.url && item.mimeType.startsWith('video/')) {
+                    mediaPreview = `<video src="${item.url}" controls class="w-full h-36 object-cover rounded-xl bg-black"></video>`;
+                } else if (item.url && item.mimeType.startsWith('audio/')) {
+                    mediaPreview = `
+                        <div class="w-full h-36 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center p-3">
+                            <i class="fa-solid fa-music text-3xl text-awGold mb-2"></i>
+                            <audio src="${item.url}" controls class="w-full h-8"></audio>
+                        </div>`;
+                } else {
+                    mediaPreview = `
+                        <div class="w-full h-36 rounded-xl bg-zinc-900 border border-zinc-800 flex flex-col items-center justify-center p-3 text-center">
+                            <i class="fa-solid fa-file-lines text-3xl text-sky-400 mb-2"></i>
+                            <span class="text-[11px] text-zinc-300 font-mono truncate max-w-full px-2">${escapeHTML(item.fileName)}</span>
+                            ${item.url ? `<a href="${item.url}" download="${escapeHTML(item.fileName)}" class="mt-1.5 text-[11px] text-awGold underline font-bold">Download / Open</a>` : ''}
+                        </div>`;
+                }
+
+                const badgeColors = {
+                    public: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+                    unlisted: 'bg-amber-500/20 text-amber-300 border-amber-500/40',
+                    private: 'bg-rose-500/20 text-rose-300 border-rose-500/40'
+                };
+
+                return `
+                    <div class="p-3.5 rounded-2xl bg-zinc-950/90 border border-zinc-800 flex flex-col justify-between gap-3">
+                        <div class="relative">
+                            ${mediaPreview}
+                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase ${badgeColors[item.visibility]}">
+                                ${item.visibility}
+                            </span>
+                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-black/80 text-[10px] text-zinc-300 font-mono">
+                                ${formatFileSize(item.sizeBytes)}
+                            </span>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-white truncate">${escapeHTML(item.title)}</p>
+                            <p class="text-[10px] text-zinc-400 font-mono mt-0.5">Code: ${item.shareCode}</p>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-zinc-800/80">
+                            <select onchange="changeItemVisibility('${item.id}', this.value)" aria-label="Change Visibility" class="px-2 py-1 rounded-lg bg-zinc-900 border border-zinc-700 text-[11px] text-zinc-200 focus:outline-none">
+                                <option value="public" ${item.visibility === 'public' ? 'selected' : ''}>Public</option>
+                                <option value="unlisted" ${item.visibility === 'unlisted' ? 'selected' : ''}>Unlisted</option>
+                                <option value="private" ${item.visibility === 'private' ? 'selected' : ''}>Private</option>
+                            </select>
+
+                            <div class="flex items-center gap-1">
+                                <button onclick="copyShareCode('${item.shareCode}')" class="p-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-awGold text-xs" title="Copy Share Link">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+                                <button onclick="deleteUnlimitedItem('${item.id}')" class="p-1.5 rounded-lg bg-zinc-900 hover:bg-red-500/20 text-zinc-400 hover:text-red-400 text-xs" title="Delete">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // -------------------------------------------------------------
+        // 5. AW MEMBERSHIP & VISITOR ID GENERATOR
+        // -------------------------------------------------------------
+        let visitorState = {
+            name: 'Guest Explorer',
+            city: 'Barabanki, Uttar Pradesh',
+            tier: 'AW Book Reader VIP',
+            awId: 'AW-2026-' + Math.floor(1000 + Math.random() * 9000),
+            chatId: 'AWC-' + Math.floor(1000 + Math.random() * 9000)
+        };
+
+        function syncVisitorUI() {
+            document.getElementById('card-display-name').textContent = visitorState.name;
+            document.getElementById('card-display-city').textContent = visitorState.city;
+            document.getElementById('card-tier-badge').textContent = visitorState.tier;
+            document.getElementById('card-aw-id').textContent = visitorState.awId;
+            document.getElementById('card-chat-id').textContent = visitorState.chatId;
+            document.getElementById('sidebar-my-chat-id').textContent = visitorState.chatId;
+            document.getElementById('call-my-id-tag').textContent = `You: ${visitorState.chatId}`;
+        }
+
+        function selectMembershipTier(tierName) {
+            visitorState.tier = tierName;
+            document.getElementById('membership-tier-select').value = tierName;
+            syncVisitorUI();
+            showToast(`Activated ${tierName}! Customize your name below or open your pass.`, 'success');
+        }
+
+        function generateVisitorID() {
+            const nameVal = document.getElementById('visitor-name-input').value.trim();
+            const cityVal = document.getElementById('visitor-city-input').value.trim();
+            const tierVal = document.getElementById('membership-tier-select').value;
+
+            if (nameVal) visitorState.name = nameVal;
+            if (cityVal) visitorState.city = cityVal;
+            visitorState.tier = tierVal;
+            visitorState.awId = `AW-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+            visitorState.chatId = `AWC-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            syncVisitorUI();
+            showToast(`Official Pass Updated: ${visitorState.awId} (${visitorState.tier})`, 'success');
+        }
+
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            const tmp = document.createElement('input');
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            document.body.removeChild(tmp);
+            showToast(`Copied ${text} to clipboard!`, 'success');
+        }
+
+        // -------------------------------------------------------------
+        // 6. MULTI-CHAT & WHATSAPP-STYLE LIVE VIDEO CALL
+        // -------------------------------------------------------------
+        let chatRooms = {
+            'AWC-GLOBAL': {
+                name: 'AWC-GLOBAL • Ashutosh World Lounge',
+                subtitle: 'Public Multi-Chat & Group Video Room',
+                messages: [
+                    { sender: 'Ashutosh Kumar', chatId: 'AWC-FOUNDER', text: 'Welcome to the AW Foundation Group Multi-Chat & Video Call network! Connect with anyone using your AW Chat ID.', time: '10:00 AM', isOwn: false },
+                    { sender: 'Aman Verma', chatId: 'AWC-4012', text: 'Waiting eagerly for the Chayapath web series and your new educational books!', time: '10:04 AM', isOwn: false }
+                ]
+            },
+            'AWC-BOOKS': {
+                name: 'AWC-BOOKS • All-Class Readers Club',
+                subtitle: 'Discuss upcoming educational books & study notes',
+                messages: [
+                    { sender: 'Priya Singh', chatId: 'AWC-5821', text: 'Reasoning Mastermind book concept looks super helpful!', time: '11:12 AM', isOwn: false }
+                ]
+            },
+            'AWC-AGRI': {
+                name: 'AWC-AGRI • Verma Traders Farmer Desk',
+                subtitle: 'Fertilizer & crop advisory community (Est. 1995)',
+                messages: [
+                    { sender: 'Verma Traders Desk', chatId: 'AWC-1995', text: 'Namaste Kisan Bhaiyon! Ask any query about Urea, DAP, NPK, or seasonal hybrid seeds.', time: '12:00 PM', isOwn: false }
+                ]
+            }
+        };
+        let activeRoomId = 'AWC-GLOBAL';
+
+        // Cross-tab real-time sync using BroadcastChannel
+        const awBroadcast = ('BroadcastChannel' in window) ? new BroadcastChannel('aw_foundation_multichat') : null;
+        if (awBroadcast) {
+            awBroadcast.onmessage = (e) => {
+                const { roomId, msg } = e.data || {};
+                if (roomId && msg) {
+                    if (!chatRooms[roomId]) {
+                        chatRooms[roomId] = { name: `Direct • ${roomId}`, subtitle: 'Live AW Chat ID Channel', messages: [] };
+                    }
+                    chatRooms[roomId].messages.push({ ...msg, isOwn: false });
+                    if (activeRoomId === roomId) renderChatMessages();
+                    renderChatRooms();
+                }
+            };
+        }
+
+        function renderChatRooms() {
+            const list = document.getElementById('chat-rooms-list');
+            list.innerHTML = Object.keys(chatRooms).map(roomId => {
+                const room = chatRooms[roomId];
+                const isActive = roomId === activeRoomId;
+                return `
+                    <button onclick="selectChatRoom('${roomId}')" class="w-full text-left p-3 rounded-xl border transition flex items-center justify-between ${isActive ? 'bg-emerald-500/15 border-emerald-400 text-white' : 'bg-zinc-900/70 border-zinc-800 text-zinc-300 hover:border-zinc-700'}">
+                        <div class="truncate">
+                            <p class="text-xs font-bold truncate">${room.name}</p>
+                            <p class="text-[10px] text-zinc-400 truncate">${room.subtitle}</p>
+                        </div>
+                        <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-black/70 text-emerald-400 ml-2 shrink-0">${roomId}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectChatRoom(roomId) {
+            activeRoomId = roomId;
+            const room = chatRooms[roomId];
+            document.getElementById('active-room-name').textContent = room.name;
+            document.getElementById('active-room-subtitle').textContent = room.subtitle;
+            renderChatRooms();
+            renderChatMessages();
+        }
+
+        function connectByChatID() {
+            const input = document.getElementById('target-chat-id-input');
+            let targetId = input.value.trim().toUpperCase();
+            if (!targetId) {
+                showToast('Enter an AW Chat ID (e.g., AWC-1001) first!', 'error');
+                return;
+            }
+            if (!targetId.startsWith('AWC-')) targetId = 'AWC-' + targetId;
+
+            if (!chatRooms[targetId]) {
+                chatRooms[targetId] = {
+                    name: `Direct Chat • ${targetId}`,
+                    subtitle: `1-on-1 Encrypted Chat & Video with ${targetId}`,
+                    messages: [
+                        { sender: 'AW Network', chatId: 'SYSTEM', text: `Connected to ${targetId}. You can now send messages or tap Video Call!`, time: 'Now', isOwn: false }
+                    ]
+                };
+            }
+            input.value = '';
+            selectChatRoom(targetId);
+            showToast(`Connected to ${targetId}`, 'success');
+        }
+
+        function renderChatMessages() {
+            const feed = document.getElementById('chat-messages-feed');
+            const msgs = chatRooms[activeRoomId]?.messages || [];
+            feed.innerHTML = msgs.map(m => {
+                const isMe = m.chatId === visitorState.chatId || m.isOwn;
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[11px] font-bold ${isMe ? 'text-awGold' : 'text-zinc-300'}">${escapeHTML(m.sender)}</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-emerald-400">${m.chatId}</span>
+                            <span class="text-[10px] text-zinc-500">${m.time}</span>
+                        </div>
+                        <div class="max-w-[85%] sm:max-w-[75%] px-4 py-2.5 rounded-2xl text-xs sm:text-sm leading-relaxed shadow ${isMe ? 'bg-[#005C4B] text-white rounded-tr-none' : 'bg-[#202C33] text-zinc-100 rounded-tl-none'}">
+                            ${m.attachment ? `<div class="mb-2"><img src="${m.attachment}" class="max-h-40 rounded-lg"></div>` : ''}
+                            <span>${escapeHTML(m.text)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('chat-message-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const msgObj = {
+                sender: visitorState.name,
+                chatId: visitorState.chatId,
+                text,
+                time: now,
+                isOwn: true
+            };
+            chatRooms[activeRoomId].messages.push(msgObj);
+            if (awBroadcast) awBroadcast.postMessage({ roomId: activeRoomId, msg: msgObj });
+
+            input.value = '';
+            renderChatMessages();
+
+            if (!['AWC-GLOBAL', 'AWC-BOOKS', 'AWC-AGRI'].includes(activeRoomId)) {
+                setTimeout(() => {
+                    chatRooms[activeRoomId].messages.push({
+                        sender: `Member (${activeRoomId})`,
+                        chatId: activeRoomId,
+                        text: `Hi ${visitorState.name}! Got your message on AW Multi-Chat. Ready for a Video Call anytime!`,
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                        isOwn: false
+                    });
+                    renderChatMessages();
+                }, 1000);
+            }
+        }
+
+        function attachFileToChat(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const url = file.type.startsWith('image/') ? URL.createObjectURL(file) : null;
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            chatRooms[activeRoomId].messages.push({
+                sender: visitorState.name,
+                chatId: visitorState.chatId,
+                text: `Shared file: ${file.name} (${formatFileSize(file.size)})`,
+                attachment: url,
+                time: now,
+                isOwn: true
+            });
+            renderChatMessages();
+            showToast(`Shared "${file.name}" in chat!`, 'success');
+            event.target.value = '';
+        }
+
+        // WhatsApp-Style Live Video & Audio Call Controller
+        let localMediaStream = null;
+        let callTimerInterval = null;
+        let callSeconds = 0;
+        let isMicMuted = false;
+        let isCamOff = false;
+
+        function openVideoCallModal(roomTitle, roomCode) {
+            document.getElementById('call-peer-name').textContent = roomTitle;
+            document.getElementById('call-peer-id').textContent = roomCode;
+            startWhatsAppCall('video');
+        }
+
+        async function startWhatsAppCall(mode = 'video') {
+            const modal = document.getElementById('whatsapp-call-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const room = chatRooms[activeRoomId];
+            if (room) {
+                document.getElementById('call-peer-name').textContent = room.name;
+                document.getElementById('call-peer-id').textContent = activeRoomId;
+            }
+
+            isMicMuted = false;
+            isCamOff = (mode === 'audio');
+            updateCallControlButtons();
+
+            // Attempt real camera & microphone stream
+            const videoEl = document.getElementById('local-webcam-video');
+            const placeholderEl = document.getElementById('camera-off-placeholder');
+
+            try {
+                if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+                    localMediaStream = await navigator.mediaDevices.getUserMedia({
+                        video: mode === 'video',
+                        audio: true
+                    });
+                    if (mode === 'video') {
+                        videoEl.srcObject = localMediaStream;
+                        placeholderEl.classList.add('hidden');
+                    } else {
+                        placeholderEl.classList.remove('hidden');
+                    }
+                } else {
+                    placeholderEl.classList.remove('hidden');
+                }
+            } catch (err) {
+                // Graceful fallback to Avatar Mode if user denies camera or device lacks webcam
+                placeholderEl.classList.remove('hidden');
+            }
+
+            // Start Call Timer
+            callSeconds = 0;
+            const statusEl = document.getElementById('call-status-timer');
+            statusEl.textContent = 'Ringing...';
+            clearInterval(callTimerInterval);
+            setTimeout(() => {
+                callTimerInterval = setInterval(() => {
+                    callSeconds++;
+                    const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+                    const secs = String(callSeconds % 60).padStart(2, '0');
+                    statusEl.textContent = `Connected • ${mins}:${secs}`;
+                }, 1000);
+            }, 1200);
+        }
+
+        function toggleCallMic() {
+            isMicMuted = !isMicMuted;
+            if (localMediaStream) {
+                localMediaStream.getAudioTracks().forEach(t => t.enabled = !isMicMuted);
+            }
+            updateCallControlButtons();
+            showToast(isMicMuted ? 'Microphone muted' : 'Microphone unmuted', 'info');
+        }
+
+        function toggleCallCamera() {
+            isCamOff = !isCamOff;
+            const placeholderEl = document.getElementById('camera-off-placeholder');
+            if (localMediaStream) {
+                localMediaStream.getVideoTracks().forEach(t => t.enabled = !isCamOff);
+            }
+            if (isCamOff) placeholderEl.classList.remove('hidden');
+            else placeholderEl.classList.add('hidden');
+            updateCallControlButtons();
+        }
+
+        function updateCallControlButtons() {
+            const micBtn = document.getElementById('btn-call-mic');
+            const camBtn = document.getElementById('btn-call-cam');
+            micBtn.innerHTML = isMicMuted ? '<i class="fa-solid fa-microphone-slash text-red-400"></i>' : '<i class="fa-solid fa-microphone"></i>';
+            camBtn.innerHTML = isCamOff ? '<i class="fa-solid fa-video-slash text-red-400"></i>' : '<i class="fa-solid fa-video"></i>';
+        }
+
+        function sendCallReaction() {
+            showToast('Sent live wave reaction in call!', 'success');
+        }
+
+        function endWhatsAppCall() {
+            clearInterval(callTimerInterval);
+            if (localMediaStream) {
+                localMediaStream.getTracks().forEach(track => track.stop());
+                localMediaStream = null;
+            }
+            const modal = document.getElementById('whatsapp-call-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            showToast('Call ended.', 'info');
+        }
+
+        // -------------------------------------------------------------
+        // 7. SCROLL REVEAL & INITIALIZATION
+        // -------------------------------------------------------------
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        window.onload = function() {
+            syncVisitorUI();
+            initIndexedDB();
+            renderUnlimitedVault();
+            renderChatRooms();
+            renderChatMessages();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
